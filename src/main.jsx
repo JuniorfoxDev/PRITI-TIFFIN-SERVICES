@@ -20,7 +20,7 @@ function Btn({children,onClick,variant='mustard',className=''}){const[busy,setBu
 function Reveal({children,delay=0,className=''}){return <motion.div className={className} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-60px'}} transition={{duration:.65,delay,ease:[.22,1,.36,1]}}>{children}</motion.div>}
 function Loader(){return <motion.div exit={{opacity:0,y:-40}} transition={{duration:.5}} className="fixed inset-0 z-[100] bg-navy text-white flex flex-col items-center justify-center gap-4">
  <div className="steam"><span/><span/><span/></div>
- <motion.div initial={{scale:.7,opacity:0}} animate={{scale:1,opacity:1}} transition={{type:'spring',stiffness:160,damping:14}} className="w-20 h-20 rounded-3xl bg-mustard text-navy font-display font-bold text-4xl flex items-center justify-center shadow-2xl">P</motion.div>
+ <motion.img src="/logo.svg" alt="Priti Tiffin Services logo" initial={{scale:.7,opacity:0}} animate={{scale:1,opacity:1}} transition={{type:'spring',stiffness:160,damping:14}} className="w-24 h-24 rounded-3xl shadow-2xl"/>
  <motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.25}}><MetallicPaint text="Priti" color="#f2c46b" density={4.5} softness={0.26} distortion={0.1} edgeBend={0.41} angle={100} scale={0.68} speed={1.85} mouseTilt={0.6} className="font-display text-5xl font-bold"/></motion.div>
  <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.45}} className="text-white/70 text-sm tracking-widest uppercase">Nagpur Daily Tiffin</motion.p>
  <div className="w-44 h-1.5 bg-white/15 rounded-full overflow-hidden mt-2"><motion.div initial={{width:0}} animate={{width:'100%'}} transition={{duration:1.7,ease:'easeInOut'}} className="h-full bg-mustard rounded-full"/></div>
@@ -45,7 +45,7 @@ function App(){
  <AnimatePresence>{loading&&<Loader/>}</AnimatePresence>
  <header className="sticky top-0 z-50 bg-slatebg/90 backdrop-blur border-b border-navy/10">
   <div className="max-w-6xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between gap-3">
-   <a href="#top" className="flex items-center gap-3"><span className="w-11 h-11 rounded-2xl bg-navy text-mustard font-display font-bold text-xl flex items-center justify-center">P</span><span><b className="font-display block leading-none text-lg">Priti Tiffin</b><small className="text-navy-muted">Nagpur Daily Tiffin</small></span></a>
+   <a href="#top" className="flex items-center gap-3"><img src="/logo.svg" alt="Priti Tiffin Services logo" className="w-11 h-11 rounded-2xl shadow"/><span><b className="font-display block leading-none text-lg">Priti Tiffin</b><small className="text-navy-muted">Nagpur Daily Tiffin</small></span></a>
    <nav className="hidden lg:flex gap-5 text-sm font-medium">{links.map(([t,h])=><a key={h} href={h} className="hover:text-mustard transition-colors">{t}</a>)}</nav>
    <div className="flex gap-2"><Btn className="!px-4 !py-2" onClick={()=>enquiry('tiffin service details')}>Order on WhatsApp</Btn>
    <button aria-label="Menu" onClick={()=>setMenuOpen(!menuOpen)} className="lg:hidden w-10 h-10 rounded-full bg-white border border-navy/15 font-bold">☰</button></div>
@@ -140,7 +140,7 @@ function App(){
  </main>
 
  <footer className="bg-navy text-white border-t border-white/10 py-12 px-5 sm:px-8"><div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-  <div><b className="font-display text-xl">Priti Tiffin Services</b><p className="text-white/70 text-sm mt-2">Everyday food. The comfort of home. Freshly prepared vegetarian and non-vegetarian homemade tiffin meals in Nagpur, Maharashtra.</p></div>
+  <div><div className="flex items-center gap-3"><img src="/logo.svg" alt="Priti Tiffin Services logo" className="w-12 h-12 rounded-2xl"/><b className="font-display text-xl">Priti Tiffin Services</b></div><p className="text-white/70 text-sm mt-2">Everyday food. The comfort of home. Freshly prepared vegetarian and non-vegetarian homemade tiffin meals in Nagpur, Maharashtra.</p></div>
   <div className="text-sm space-y-2"><b className="font-display">Navigation</b>{[['Our Menu','#menu'],['Meal Plans','#plans'],['Our Story','#why-us'],['Contact','#contact']].map(([t,h])=><a key={h} href={h} className="block text-white/70 hover:text-mustard">{t}</a>)}</div>
   <div className="text-sm"><b className="font-display">Nagpur Service Area</b><p className="text-white/70 mt-2">{c.areas}</p>
   <p className="mt-4"><a className="text-white/40 hover:text-mustard cursor-pointer" onClick={()=>nav('/admin')}>Admin</a></p></div>
