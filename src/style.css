@@ -10,3 +10,7 @@ html{scroll-behavior:smooth}body{background:#F1F4F6}
 @media (prefers-reduced-motion:reduce){.marquee-track,.steam span{animation:none}html{scroll-behavior:auto}}
 input,textarea{outline:none}input:focus,textarea:focus{border-color:#D49A2A!important;box-shadow:0 0 0 3px rgba(212,154,42,.25)}
 .metallic-fallback{color:#F2C46B;text-shadow:0 2px 14px rgba(242,196,107,.35)}
+@keyframes tslide{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.tslider-track{animation:tslide 40s linear infinite;will-change:transform}
+.tslider-track:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.tslider-track{animation:none}}

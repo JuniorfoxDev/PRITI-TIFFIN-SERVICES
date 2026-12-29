@@ -7,7 +7,7 @@ import MetallicPaint from './MetallicPaint.jsx';
 
 const DEF={whatsapp:'',areas:'Nagpur and nearby areas — confirm your locality on WhatsApp',heroTitle:'Ghar jaisa khana, har din.',heroSub:'Fresh, hygienic home-style tiffin delivered across Nagpur — lunch and dinner, a weekly menu that never gets boring, and simple monthly plans.',
 plans:[{name:'Half Veg Tiffin',price:2600,items:'Lunch + Dinner · 4 Chapati · Rice, Dal & Vegetable'},{name:'Full Veg Tiffin',price:3200,items:'Lunch + Dinner · 5 Chapati · Rice, Dal & Vegetable'},{name:'Full Non-Veg Tiffin',price:3500,items:'Lunch + Dinner · 5 Chapati · Rice, Dal & Non-Veg Curry'}],
-menu:[['Monday','Aloo Gobi · Dal Tadka · Rice · Chapati'],['Tuesday','Bhindi Masala · Moong Dal · Rice · Chapati'],['Wednesday','Mix Veg · Dal Fry · Jeera Rice · Chapati'],['Thursday','Baingan Bharta · Masoor Dal · Rice · Chapati'],['Friday','Paneer / Non-Veg Curry · Dal · Rice · Chapati'],['Saturday','Chole · Dal · Rice · Chapati'],['Sunday','Special Thali — confirm on WhatsApp']]};
+reviews:Array.from({length:9},(_,i)=>({name:'Customer name',area:'Nagpur',text:'Real Google review will appear here once added from the Admin panel.'})),menu:[['Monday','Aloo Gobi · Dal Tadka · Rice · Chapati'],['Tuesday','Bhindi Masala · Moong Dal · Rice · Chapati'],['Wednesday','Mix Veg · Dal Fry · Jeera Rice · Chapati'],['Thursday','Baingan Bharta · Masoor Dal · Rice · Chapati'],['Friday','Paneer / Non-Veg Curry · Dal · Rice · Chapati'],['Saturday','Chole · Dal · Rice · Chapati'],['Sunday','Special Thali — confirm on WhatsApp']]};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const track=(type,label)=>{const a=load('pt_analytics',[]);a.push({type,label,time:new Date().toISOString(),device:/Mobi/.test(navigator.userAgent)?'mobile':'desktop',ref:document.referrer||'direct',path:location.pathname});save('pt_analytics',a.slice(-500))};
@@ -33,6 +33,23 @@ function Loader(){return <motion.div exit={{opacity:0,y:-40}} transition={{durat
  <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.45}} className="text-white/70 text-sm tracking-widest uppercase">Nagpur Daily Tiffin</motion.p>
  <div className="w-44 h-1.5 bg-white/15 rounded-full overflow-hidden mt-2"><motion.div initial={{width:0}} animate={{width:'100%'}} transition={{duration:1.7,ease:'easeInOut'}} className="h-full bg-mustard rounded-full"/></div>
 </motion.div>}
+
+function ReviewCard({r}){const initials=(r.name||'C').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+ return <figure className="bg-white rounded-3xl border border-navy/10 p-6 shadow-sm">
+  <div className="text-mustard tracking-[.2em]" aria-label="Review slot">★★★★★</div>
+  <blockquote className="text-navy/85 text-[15px] leading-relaxed mt-3">“{r.text}”</blockquote>
+  <figcaption className="flex items-center gap-3 mt-5">
+   <span className="w-10 h-10 rounded-full bg-navy text-mustard font-display font-bold flex items-center justify-center flex-none">{initials}</span>
+   <span><b className="font-display block leading-tight">{r.name}</b><small className="text-navy-muted">{r.area} · Google review</small></span>
+  </figcaption></figure>}
+function Testimonials({reviews}){const cols=[0,1,2].map(i=>reviews.filter((_,j)=>j%3===i));
+ return <div className="relative mt-8">
+  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] max-h-[560px] overflow-hidden">
+   {cols.map((col,i)=><div key={i} className={`overflow-hidden ${i===2?'hidden lg:block':i===1?'hidden sm:block':''}`}>
+    <div className="tslider-track flex flex-col gap-4" style={{animationDuration:`${38+i*9}s`,animationDirection:i===1?'reverse':'normal'}}>
+     {[...col,...col].map((r,j)=><ReviewCard key={j} r={r}/>)}
+    </div></div>)}
+  </div></div>}
 
 function App(){
  const[path,setPath]=useState(location.pathname);
@@ -131,8 +148,8 @@ function App(){
    <div className="grid sm:grid-cols-3 gap-4 mt-4">{[[menuDishes,'Fresh Ingredients'],[kitchen,'Cooking Preparation'],[nonveg,'Packed Tiffin Boxes']].map(([src,t],i)=><Reveal key={t} delay={i*.08}><div className="relative rounded-2xl overflow-hidden group"><motion.img whileHover={{scale:1.07}} transition={{duration:.6}} src={src} alt={`${t}`} className="w-full h-52 object-cover"/><span className="absolute bottom-3 left-3 bg-white/95 text-navy px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm">{t}</span></div></Reveal>)}</div>
   </section>
 
-  <section className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">CUSTOMER FEEDBACK</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Good food deserves good words.</h2><p className="text-navy-muted mt-2">Genuine reviews from our Nagpur customers will be published here once shared.</p></Reveal>
-   <div className="grid md:grid-cols-3 gap-4 mt-6">{[1,2,3].map(i=><Reveal key={i} delay={i*.08}><div className="bg-white rounded-2xl p-6 border border-dashed border-navy/25 min-h-[160px]"><p className="text-xs font-bold text-mustard uppercase">Verified Review Slot 0{i}</p><p className="mt-3 italic text-navy-muted">"Customer review will appear here once verified."</p><p className="text-sm mt-3">Customer Name · Nagpur</p></div></Reveal>)}</div>
+  <section id="reviews" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">CUSTOMER FEEDBACK</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Good food deserves good words.</h2><p className="text-navy-muted mt-2 max-w-xl">Real Google reviews from our Nagpur customers will appear here. Slots below are ready — add verified reviews anytime from the Admin panel.</p></Reveal>
+   <Testimonials reviews={c.reviews&&c.reviews.length?c.reviews:DEF.reviews}/>
   </section>
 
   <section id="delivery-areas" className="relative mt-16 sm:mt-20 bg-navy text-white rounded-3xl p-7 sm:p-10 overflow-hidden"><img src={delivery} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30"/><div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-transparent"/><div className="relative"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">NAGPUR, MAHARASHTRA</p>
@@ -194,6 +211,8 @@ function Admin({c,setC,nav}){
    {c.menu.map(([d,m],i)=><label key={d} className="block text-sm">{d}<input className={inp} value={m} onChange={e=>{const menu=c.menu.map((x,j)=>j===i?[d,e.target.value]:x);upd('menu',menu)}}/></label>)}
    <h3 className="font-display font-semibold">Plan prices (₹/month)</h3>
    {c.plans.map((p,i)=><label key={p.name} className="block text-sm">{p.name}<input type="number" className={inp} value={p.price} onChange={e=>{const plans=c.plans.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x);upd('plans',plans)}}/></label>)}
+   <h3 className="font-display font-semibold">Google reviews (one per line: Name | Area | Review text)</h3>
+   <textarea rows={8} className={inp} value={(c.reviews||[]).map(r=>`${r.name} | ${r.area} | ${r.text}`).join('\n')} onChange={e=>upd('reviews',e.target.value.split('\n').filter(Boolean).map(l=>{const[a,b,...t]=l.split('|').map(x=>x.trim());return{name:a||'Customer name',area:b||'Nagpur',text:t.join('|')||''}}))}/>
   </section>
   <section className="bg-white rounded-2xl border border-navy/10 p-6"><h2 className="font-display font-semibold text-xl">Visitors & clicks ({analytics.length})</h2>
    <div className="text-sm space-y-1 mt-3 max-h-64 overflow-auto">{analytics.slice().reverse().map((a,i)=><p key={i} className="border-b border-navy/5 py-1">{new Date(a.time).toLocaleString()} · {a.type} · {a.label} · {a.device} · {a.ref}</p>)||<p>No visits yet.</p>}</div></section>

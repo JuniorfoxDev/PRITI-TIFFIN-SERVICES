@@ -1,5 +1,8 @@
 # Changelog
 
+## v4.8.0 — 29 Dec 2026
+- Testimonials-6 style section: vertical infinite-slider columns with mask fade, avatar cards, pause on hover, reduced-motion safe. No verifiable Google reviews found publicly (only a Justdial listing, 3.5/8 ratings, no review text), so cards are clearly-marked slots, editable in Admin (Name | Area | Review text per line). No invented reviews.
+
 ## v4.7.0 — 29 Dec 2026
 - Removed all visible 'AI placeholder' labels from images/sections (footer small print: food images are illustrative). UI consistency pass: uniform section spacing, eyebrow tracking, heading scale, caption chips, header/container padding, plan card image radius.
 
