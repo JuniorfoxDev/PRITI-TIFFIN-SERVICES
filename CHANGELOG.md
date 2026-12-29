@@ -1,5 +1,8 @@
 # Changelog
 
+## v4.5.0 — 29 Dec 2026
+- Mobile hero fix: removed stray broken favicon markup leaking at top, single-line header with compact Order button, metallic logo + Priti as one centered glass lockup above headline.
+
 ## v4.4.0 — 29 Dec 2026
 - Exact React Bits MetallicPaint (JS+CSS, WebGL) replacing lightweight adaptation.
 - Logo used via MetallicPaint imageSrc (transparent logo-mark.svg) in hero + loader; text variant with supplied props; WebGL fallback to static logo/text.
