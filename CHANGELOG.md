@@ -11,3 +11,6 @@ Slate & Curry UI (Vaibhav's uploaded design) recreated in React + Tailwind: navy
 
 ## v4.2.0
 - MetallicPaint liquid-gold text (Priti, #f2c46b) in loader + hero, mouse tilt, reduced-motion fallback. Visuals bundled for reliable deploy.
+
+## v4.3.0
+- New premium SVG logo (thali + steam, navy/mustard) in navbar, loader, footer, favicon, schema. No existing logo found in repo; replace public/logo.svg with original if available.
