@@ -1,10 +1,49 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import React,{useEffect,useState} from 'react';import {createRoot} from 'react-dom/client';import {motion} from 'motion/react';import './style.css';import {IMAGES} from './images.js';
+const DEF={whatsapp:'',areas:'Nagpur and nearby areas — confirm your locality on WhatsApp',heroTitle:'Ghar jaisa khana, har din.',heroSub:'Fresh, hygienic home-style tiffin — lunch + dinner, weekly menu, monthly plans.',
+plans:[{name:'Half Veg Tiffin',sub:'2-time · Lunch + Dinner',price:2600,type:'Veg',items:'4 Chapati · Rice · Daal · Vegetable'},{name:'Full Veg Tiffin',sub:'2-time · Lunch + Dinner',price:3200,type:'Veg',badge:'Popular',items:'5 Chapati · Rice · Daal · Vegetable'},{name:'Full Non-Veg Tiffin',sub:'2-time · Lunch + Dinner',price:3500,type:'Non-Veg',badge:"Chef's Choice",items:'5 Chapati · Rice · Daal · Non-Veg Curry'}],
+addons:[['Extra Chapati',8],['Extra Rice',10],['Extra Daal',12],['Raita',15],['Salad',20]],
+menu:[['Monday','Aloo Gobi · Dal Tadka · Rice · Chapati'],['Tuesday','Bhindi Masala · Moong Dal · Rice · Chapati'],['Wednesday','Mix Veg · Dal Fry · Jeera Rice · Chapati'],['Thursday','Baingan Bharta · Masoor Dal · Rice · Chapati'],['Friday','Paneer / Non-Veg Curry · Dal · Rice · Chapati'],['Saturday','Chole · Dal · Rice · Chapati'],['Sunday','Special Thali — confirm on WhatsApp']]};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function track(type,label){const a=load('pt_analytics',[]);a.push({type,label,time:new Date().toISOString(),device:/Mobi/.test(navigator.userAgent)?'Mobile':'Desktop',ref:document.referrer||'Direct',page:location.pathname});save('pt_analytics',a.slice(-500))}
+function Btn({children,onClick,href,ghost}){const[loadS,setLoad]=useState(false);const go=e=>{track('cta',typeof children==='string'?children:'CTA');setLoad(true);setTimeout(()=>{setLoad(false);if(href)window.open(href,'_blank');if(onClick)onClick(e)},900)};return <button className={'btn '+(ghost?'ghost':'')} onClick={go} aria-busy={loadS}>{loadS?<><span className="spin"/>Opening…</>:children}</button>}
+function App(){const[path,setPath]=useState(location.pathname);const[c,setC]=useState(()=>load('pt_content',DEF));
+useEffect(()=>{track('view',location.pathname);const f=()=>setPath(location.pathname);addEventListener('popstate',f);return()=>removeEventListener('popstate',f)},[]);
+const nav=p=>{history.pushState({},'',p);setPath(p);track('view',p);scrollTo(0,0)};
+const wa=msg=>c.whatsapp?`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(msg)}`:null;
+const enquiry=(plan)=>{const name=prompt('Your name');if(!name)return;const phone=prompt('Your WhatsApp number');const e=load('pt_enquiries',[]);e.push({name,phone,plan,time:new Date().toISOString()});save('pt_enquiries',e);track('enquiry',plan);const link=wa(`Hello Priti Tiffin Services, I am ${name}. I want ${plan}. Please share details.`);if(link)window.open(link,'_blank');else alert('Enquiry saved. WhatsApp number will be added by admin soon.')};
+if(path==='/admin')return <Admin c={c} setC={setC} nav={nav}/>;
+return <div>
+<header><div className="logo" onClick={()=>nav('/')}>🍱 Priti <span>Tiffin</span></div><nav>{[['/','Home'],['/menu','Weekly Menu'],['/plans','Plans'],['/about','About'],['/contact','Contact']].map(([p,l])=><a key={p} className={path===p?'on':''} onClick={()=>nav(p)}>{l}</a>)}</nav><Btn onClick={()=>enquiry('a trial meal')}>Trial Meal</Btn></header>
+{(path==='/'||path==='/menu'||path==='/plans')&&<>
+<section className="hero"><img src={IMAGES.hero} alt="Home-style tiffin thali"/><div className="heroText"><motion.h1 initial={{opacity:0,y:30}} animate={{opacity:1,y:0}}>{c.heroTitle}</motion.h1><p>{c.heroSub}</p><div className="row"><Btn onClick={()=>enquiry('a trial meal')}>Book Trial Meal</Btn><Btn ghost onClick={()=>nav('/menu')}>See Weekly Menu</Btn></div><small>AI placeholder visual — real kitchen photos coming soon</small></div></section>
+<section><h2>How it works</h2><div className="grid3">{[['1 · Choose plan','Veg / non-veg, monthly plan that fits you'],['2 · We cook fresh','Clean kitchen, separate veg & non-veg prep'],['3 · Delivered hot','Lunch + dinner, pause on WhatsApp a day before']].map(x=><motion.div className="card" key={x[0]} whileHover={{y:-6}}><h3>{x[0]}</h3><p>{x[1]}</p></motion.div>)}</div></section>
+<section id="menu"><h2>Weekly Menu</h2><p className="muted">Menu rotates weekly — confirm today's menu on WhatsApp. Sample rotation below, editable from admin.</p><div className="menuGrid">{c.menu.map(([d,m],i)=><div className={'card '+(i===(new Date().getDay()+6)%7?'today':'')} key={d}><b>{d}{i===(new Date().getDay()+6)%7?' · Today':''}</b><p>{m}</p></div>)}</div></section>
+<section id="plans"><h2>Plans & Pricing</h2><div className="grid3">{c.plans.map(p=><motion.div className="card plan" key={p.name} whileHover={{y:-8}}>{p.badge&&<span className="badge">{p.badge}</span>}<span className={p.type==='Veg'?'veg':'nonveg'}>{p.type}</span><h3>{p.name}</h3><p className="muted">{p.sub}</p><div className="price">₹{Number(p.price).toLocaleString('en-IN')}<small>/month</small></div><p>{p.items}</p><Btn onClick={()=>enquiry(p.name)}>Order on WhatsApp</Btn></motion.div>)}</div>
+<div className="card"><h3>Add-ons</h3><div className="row wrap">{c.addons.map(([n,p])=><span className="chip" key={n}>{n} · ₹{p}</span>)}</div></div></section>
+<section className="split"><img src={IMAGES.kitchen} alt="Hygienic tiffin packing"/><div><h2>Hygiene first</h2><ul><li>Sealed packaging for freshness</li><li>Quality, locally sourced ingredients</li><li>Veg & non-veg prepared separately</li><li>FSSAI details — to be added by owner</li></ul><small>AI placeholder visual</small></div></section>
+<section><h2>What customers say</h2><div className="grid3">{['Demo testimonial — real reviews will replace this.','Demo testimonial — share your review after first week.','Demo testimonial — placeholder only.'].map((t,i)=><div className="card" key={i}>★★★★★<p>{t}</p></div>)}</div></section>
+<section><h2>Delivery Areas</h2><p>{c.areas}</p><h2>FAQ</h2>{[['Do you deliver daily?','Yes, lunch + dinner. Confirm timings for your area on WhatsApp.'],['Is non-veg cooked separately?','Yes — separate prep and utensils.'],['How to pause?','Message on WhatsApp a day before.'],['Trial meal?','Yes — book a trial before monthly plan. Price confirm on WhatsApp.']].map(([q,a])=><details className="card" key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+</>}
+{path==='/about'&&<section className="page"><h1>About Priti Tiffin Services</h1><img className="wide" src={IMAGES.nonveg} alt="Tiffin meal"/><p>Home-style meals for students, working professionals and families near Nagpur. Fresh cooking, honest portions, monthly plans.</p><small>AI placeholder visual</small></section>}
+{path==='/contact'&&<section className="page"><h1>Contact & Trial Meal</h1><p>{c.areas}</p><Btn onClick={()=>enquiry('a trial meal')}>Book Trial on WhatsApp</Btn></section>}
+<footer><b>Priti Tiffin Services</b> · Top rated tiffin service near Nagpur (SEO) · <a onClick={()=>nav('/admin')}>Admin</a><br/><small>Demo testimonials & AI visuals are placeholders. Prices from existing site, confirm before ordering.</small></footer>
+<button className="floatWa" onClick={()=>enquiry('tiffin service details')}>💬</button></div>}
+function Admin({c,setC,nav}){const[ok,setOk]=useState(sessionStorage.getItem('pt_admin')==='1');const[u,setU]=useState('');const[p,setP]=useState('');const has=!!localStorage.getItem('pt_admin_hash');
+const hash=s=>btoa(unescape(encodeURIComponent(s)));
+const login=()=>{if(!has){if(u&&p){localStorage.setItem('pt_admin_hash',hash(u+':'+p));sessionStorage.setItem('pt_admin','1');setOk(true);alert('Admin account created on this browser. Save your password safely.')}return}if(hash(u+':'+p)===localStorage.getItem('pt_admin_hash')){sessionStorage.setItem('pt_admin','1');setOk(true)}else alert('Wrong username/password')};
+if(!ok)return <div className="adminLogin"><h1>{has?'Admin Login':'Create Admin Account'}</h1><p>First time: choose username + password. Stored only in this browser until backend is connected.</p><input placeholder="Username" value={u} onChange={e=>setU(e.target.value)}/><input type="password" placeholder="Password" value={p} onChange={e=>setP(e.target.value)}/><Btn onClick={login}>{has?'Login':'Create & Login'}</Btn><a onClick={()=>nav('/')}>← Back to site</a></div>;
+const analytics=load('pt_analytics',[]),enq=load('pt_enquiries',[]);
+const upd=(k,v)=>{const n={...c,[k]:v};setC(n);save('pt_content',n)};
+const follow=e=>{const msg=`Hello ${e.name}, Priti Tiffin Services se. Aapne ${e.plan} ke liye enquiry ki thi — kya aapko tiffin service chahiye? Trial meal book kar dein?`;window.open(`https://wa.me/${String(e.phone).replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank')};
+return <div className="admin"><h1>Admin — Priti Tiffin</h1><p className="muted">Note: edits & analytics are saved in this browser only (localStorage) until a backend (Supabase/Firebase) is connected. Visitors on other devices won't sync yet.</p>
+<div className="grid3"><div className="card"><b>{analytics.filter(a=>a.type==='view').length}</b><p>Page views (this browser)</p></div><div className="card"><b>{analytics.filter(a=>a.type==='cta').length}</b><p>CTA clicks</p></div><div className="card"><b>{enq.length}</b><p>Enquiries</p></div></div>
+<h2>Edit content</h2><label>WhatsApp number (with country code, e.g. 91XXXXXXXXXX)<input value={c.whatsapp} onChange={e=>upd('whatsapp',e.target.value)}/></label>
+<label>Hero title<input value={c.heroTitle} onChange={e=>upd('heroTitle',e.target.value)}/></label>
+<label>Delivery areas<textarea value={c.areas} onChange={e=>upd('areas',e.target.value)}/></label>
+<h3>Weekly menu</h3>{c.menu.map(([d,m],i)=><label key={d}>{d}<input value={m} onChange={e=>{const menu=[...c.menu];menu[i]=[d,e.target.value];upd('menu',menu)}}/></label>)}
+<h3>Plan prices (₹/month)</h3>{c.plans.map((pl,i)=><label key={pl.name}>{pl.name}<input type="number" value={pl.price} onChange={e=>{const plans=[...c.plans];plans[i]={...pl,price:e.target.value};upd('plans',plans)}}/></label>)}
+<h2>Enquiries — AI follow-up message</h2>{enq.length?enq.map((e,i)=><div className="card row" key={i}><span>{e.name} · {e.phone} · {e.plan} · {new Date(e.time).toLocaleString()}</span><Btn onClick={()=>follow(e)}>Send WhatsApp Follow-up</Btn></div>):<p>No enquiries yet on this browser.</p>}
+<h2>Recent visits / clicks</h2>{analytics.slice(-20).reverse().map((a,i)=><div className="card" key={i}>{a.type} · {a.label} · {a.page} · {a.device} · {a.ref} · {new Date(a.time).toLocaleString()}</div>)}
+<button className="btn ghost" onClick={()=>{sessionStorage.removeItem('pt_admin');location.href='/'}}>Logout</button></div>}
+createRoot(document.getElementById('root')).render(<App/>);

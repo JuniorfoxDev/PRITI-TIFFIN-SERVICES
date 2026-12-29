@@ -1,16 +1,5 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Priti Tiffin Services v2.0.0
+Premium mobile-first React redesign. Weekly menu, plans (existing prices ₹2,600/₹3,200/₹3,500 per month), add-ons, trial meal enquiry, delivery areas, hygiene, FAQ, demo-labelled testimonials, AI placeholder visuals.
+SEO: title/meta/OG/schema LocalBusiness (FoodEstablishment), sitemap.xml, robots.txt. No fabricated ratings.
+Admin: /admin (footer link). First visit creates username/password in that browser. Edit WhatsApp number, hero, areas, weekly menu, plan prices. Analytics: page views/CTA clicks/enquiries in localStorage (this browser only until backend connected). Enquiry follow-up opens WhatsApp with AI-generated prefilled message.
+Limits: content/analytics persistence is per-browser localStorage; connect Supabase/Firebase for cross-device sync and real visitor analytics. WhatsApp number must be set in admin (repo fallback number looked incomplete).
