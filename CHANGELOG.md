@@ -1,4 +1,8 @@
 # Changelog
+
+## v4.4.0 — 29 Dec 2026
+- Exact React Bits MetallicPaint (JS+CSS, WebGL) replacing lightweight adaptation.
+- Logo used via MetallicPaint imageSrc (transparent logo-mark.svg) in hero + loader; text variant with supplied props; WebGL fallback to static logo/text.
 ## v3.0.0 — 2026-12-29
 Premium editorial redesign after UI research: Fraunces + Manrope typography, cream/deep-green/terracotta palette, asymmetric arch hero with parallax, marquee, menu-as-manuscript list, editorial plan cards, Motion reveals, HeroUI-style pill buttons with spinner. Nagpur delivery confirmed. All v2 features kept (menu/plans/trial/SEO/admin/analytics/WhatsApp follow-up).
 ## v2.0.0 — 2026-12-29

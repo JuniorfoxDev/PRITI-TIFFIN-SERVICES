@@ -9,9 +9,4 @@ html{scroll-behavior:smooth}body{background:#F1F4F6}
 .steam span:nth-child(2){animation-delay:.35s}.steam span:nth-child(3){animation-delay:.7s}
 @media (prefers-reduced-motion:reduce){.marquee-track,.steam span{animation:none}html{scroll-behavior:auto}}
 input,textarea{outline:none}input:focus,textarea:focus{border-color:#D49A2A!important;box-shadow:0 0 0 3px rgba(212,154,42,.25)}
-.metallic-paint{display:inline-block;line-height:1.05;letter-spacing:-.02em;color:transparent;-webkit-background-clip:text;background-clip:text;
-background-image:linear-gradient(var(--mp-angle),#7a5216 0%,var(--mp-color) 22%,#fff3d6 38%,#c98f2e 52%,var(--mp-color) 68%,#8a5f1c 84%,#ffe9b8 100%);
-background-size:220% 220%;animation:mp-flow var(--mp-dur) ease-in-out infinite alternate;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform,background-position;
-filter:drop-shadow(0 2px 10px rgba(242,196,107,.35))}
-@keyframes mp-flow{0%{background-position:0% 30%}50%{background-position:70% 60%}100%{background-position:100% 40%}}
-@media (prefers-reduced-motion:reduce){.metallic-paint{animation:none}}
+.metallic-fallback{color:#F2C46B;text-shadow:0 2px 14px rgba(242,196,107,.35)}

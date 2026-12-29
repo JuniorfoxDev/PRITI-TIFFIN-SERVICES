@@ -13,6 +13,14 @@ const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const track=(type,label)=>{const a=load('pt_analytics',[]);a.push({type,label,time:new Date().toISOString(),device:/Mobi/.test(navigator.userAgent)?'mobile':'desktop',ref:document.referrer||'direct',path:location.pathname});save('pt_analytics',a.slice(-500))};
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h<<5)-h+s.charCodeAt(i);return String(h)};
 
+
+const MP_PROPS={color:'#ffffff',density:4.5,softness:0.26,dispersion:0.3,distortion:0.1,edgeBend:0.41,angle:100,scale:0.68,speed:1.85,rotation:0,mouseTilt:0.6,intro:true};
+function useWebGL(){const[ok,setOk]=useState(false);useEffect(()=>{try{const c=document.createElement('canvas');setOk(!!(window.WebGL2RenderingContext&&c.getContext('webgl2')))}catch{setOk(false)}},[]);return ok}
+function MetallicLogo({size=180}){const ok=useWebGL();if(!ok)return <img src="/logo.svg" alt="Priti Tiffin Services logo" style={{width:size,height:size}} className="rounded-3xl shadow-2xl"/>;
+ return <div style={{width:size,height:size}} role="img" aria-label="Priti Tiffin Services logo"><MetallicPaint imageSrc="/logo-mark.svg" {...MP_PROPS} /></div>}
+function MetallicText({text='Priti',height=90}){const ok=useWebGL();if(!ok)return <span className="metallic-fallback font-display font-bold block" style={{fontSize:height*0.72,lineHeight:1.05}}>{text}</span>;
+ return <div style={{width:'min(420px,80vw)',height}} role="img" aria-label={text}><MetallicPaint text={text} {...MP_PROPS} /></div>}
+
 function Btn({children,onClick,variant='mustard',className=''}){const[busy,setBusy]=useState(false);
  const click=()=>{if(busy)return;setBusy(true);setTimeout(()=>{setBusy(false);onClick&&onClick()},700)};
  const styles={mustard:'bg-mustard text-navy hover:bg-white',navy:'bg-navy text-white hover:bg-mustard hover:text-navy',ghost:'bg-white text-navy border border-navy/15 hover:border-mustard'};
@@ -20,8 +28,8 @@ function Btn({children,onClick,variant='mustard',className=''}){const[busy,setBu
 function Reveal({children,delay=0,className=''}){return <motion.div className={className} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-60px'}} transition={{duration:.65,delay,ease:[.22,1,.36,1]}}>{children}</motion.div>}
 function Loader(){return <motion.div exit={{opacity:0,y:-40}} transition={{duration:.5}} className="fixed inset-0 z-[100] bg-navy text-white flex flex-col items-center justify-center gap-4">
  <div className="steam"><span/><span/><span/></div>
- <motion.img src="/logo.svg" alt="Priti Tiffin Services logo" initial={{scale:.7,opacity:0}} animate={{scale:1,opacity:1}} transition={{type:'spring',stiffness:160,damping:14}} className="w-24 h-24 rounded-3xl shadow-2xl"/>
- <motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.25}}><MetallicPaint text="Priti" color="#f2c46b" density={4.5} softness={0.26} distortion={0.1} edgeBend={0.41} angle={100} scale={0.68} speed={1.85} mouseTilt={0.6} className="font-display text-5xl font-bold"/></motion.div>
+ <motion.div initial={{scale:.7,opacity:0}} animate={{scale:1,opacity:1}} transition={{type:'spring',stiffness:160,damping:14}}><MetallicLogo size={170}/></motion.div>
+ <motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.25}}><MetallicText text="Priti" height={76}/></motion.div>
  <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.45}} className="text-white/70 text-sm tracking-widest uppercase">Nagpur Daily Tiffin</motion.p>
  <div className="w-44 h-1.5 bg-white/15 rounded-full overflow-hidden mt-2"><motion.div initial={{width:0}} animate={{width:'100%'}} transition={{duration:1.7,ease:'easeInOut'}} className="h-full bg-mustard rounded-full"/></div>
 </motion.div>}
@@ -59,7 +67,7 @@ function App(){
    <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"/>
    <div className="relative p-7 sm:p-12 lg:p-16 max-w-2xl">
     <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:2.1}} className="text-mustard font-bold tracking-[.25em] text-xs">NAGPUR DAILY TIFFIN SERVICE</motion.p>
-    <MetallicPaint text="Priti" color="#f2c46b" density={4.5} softness={0.26} distortion={0.1} edgeBend={0.41} angle={100} scale={0.68} speed={1.85} mouseTilt={0.6} className="font-display text-6xl sm:text-7xl font-bold mt-3 block"/><motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:2.25,duration:.7}} className="font-display text-4xl sm:text-6xl font-semibold leading-[1.05] mt-4">{c.heroTitle}</motion.h1>
+    <div className="flex items-center gap-4 mt-3"><MetallicLogo size={110}/><MetallicText text="Priti" height={96}/></div><motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:2.25,duration:.7}} className="font-display text-4xl sm:text-6xl font-semibold leading-[1.05] mt-4">{c.heroTitle}</motion.h1>
     <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.4}} className="text-white/85 mt-4 text-base sm:text-lg">{c.heroSub}</motion.p>
     <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.55}} className="flex flex-wrap gap-3 mt-7">
      <Btn onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>Explore Plans (₹2,600+)</Btn>
