@@ -5,7 +5,7 @@ import './style.css';
 import {heroThali,menuDishes,delivery,plansTiffin,hero,kitchen,nonveg} from './visuals.js';
 import MetallicPaint from './MetallicPaint.jsx';
 
-const DEF={whatsapp:'',areas:'Nagpur and nearby areas — confirm your locality on WhatsApp',heroTitle:'Your daily lunch & dinner, sorted.',heroSub:'Reliable homemade meals delivered on schedule in Nagpur—without the daily kitchen stress or takeout fatigue.',
+const DEF={whatsapp:'',areas:'Nagpur and nearby areas — confirm your locality on WhatsApp',heroTitle:'Ghar jaisa khana, har din.',heroSub:'Fresh, hygienic home-style tiffin delivered across Nagpur — lunch and dinner, a weekly menu that never gets boring, and simple monthly plans.',
 plans:[{name:'Half Veg Tiffin',price:2600,items:'Lunch + Dinner · 4 Chapati · Rice, Dal & Vegetable'},{name:'Full Veg Tiffin',price:3200,items:'Lunch + Dinner · 5 Chapati · Rice, Dal & Vegetable'},{name:'Full Non-Veg Tiffin',price:3500,items:'Lunch + Dinner · 5 Chapati · Rice, Dal & Non-Veg Curry'}],
 menu:[['Monday','Aloo Gobi · Dal Tadka · Rice · Chapati'],['Tuesday','Bhindi Masala · Moong Dal · Rice · Chapati'],['Wednesday','Mix Veg · Dal Fry · Jeera Rice · Chapati'],['Thursday','Baingan Bharta · Masoor Dal · Rice · Chapati'],['Friday','Paneer / Non-Veg Curry · Dal · Rice · Chapati'],['Saturday','Chole · Dal · Rice · Chapati'],['Sunday','Special Thali — confirm on WhatsApp']]};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
@@ -36,7 +36,7 @@ function Loader(){return <motion.div exit={{opacity:0,y:-40}} transition={{durat
 
 function App(){
  const[path,setPath]=useState(location.pathname);
- const[c,setC]=useState(()=>({...DEF,...load('pt_content',{})}));
+ const[c,setC]=useState(()=>{const s={...DEF,...load('pt_content',{})};if(s.heroTitle==='Your daily lunch & dinner, sorted.')s.heroTitle=DEF.heroTitle;return s});
  const[loading,setLoading]=useState(true);
  const[menuOpen,setMenuOpen]=useState(false);
  const[sel,setSel]=useState(1);
@@ -62,21 +62,27 @@ function App(){
  </header>
 
  <main id="top" className="max-w-6xl mx-auto px-5 sm:px-8">
-  <section ref={heroRef} className="relative mt-6 rounded-3xl overflow-hidden bg-navy text-white">
-   <motion.img style={{y:yImg}} src={heroThali} alt="Steaming homemade thali (AI placeholder visual)" className="absolute inset-0 w-full h-[115%] object-cover opacity-60"/>
-   <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"/>
-   <div className="relative px-5 py-8 sm:p-12 lg:p-16 max-w-2xl text-center sm:text-left">
-    <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:2.1}} className="mx-auto sm:mx-0 w-fit flex items-center gap-1.5 sm:gap-2 bg-navy/60 backdrop-blur-md border border-white/20 rounded-full pl-3 pr-5 py-1.5 shadow-2xl">
-     <MetallicLogo size={58}/><MetallicText text="Priti" height={54} width={132}/>
+  <section ref={heroRef} className="relative mt-6 rounded-[2rem] overflow-hidden bg-navy text-white grid lg:grid-cols-[1.05fr_.95fr]">
+   <div className="relative px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 flex flex-col justify-center">
+    <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-mustard/15 blur-3xl"/>
+    <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:2.1}} className="relative flex items-center gap-3 text-mustard font-bold tracking-[.28em] text-[11px] sm:text-xs"><span className="inline-block w-8 h-px bg-mustard"/>NAGPUR DAILY TIFFIN SERVICE</motion.p>
+    <motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:2.2,duration:.7,ease:[.22,1,.36,1]}} className="relative font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.2rem] font-semibold tracking-tight mt-5">{c.heroTitle}</motion.h1>
+    <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.35}} className="relative text-white/75 mt-5 text-base sm:text-lg leading-relaxed max-w-md">{c.heroSub}</motion.p>
+    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.5}} className="relative flex flex-wrap gap-3 mt-8">
+     <Btn className="!px-7 !py-3.5 !text-base" onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>Explore Plans (₹2,600+)</Btn>
+     <Btn variant="ghost" className="!px-7 !py-3.5 !text-base" onClick={()=>document.getElementById('menu').scrollIntoView({behavior:'smooth'})}>View Weekly Menu</Btn>
     </motion.div>
-    <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:2.18}} className="text-mustard font-bold tracking-[.22em] text-[11px] sm:text-xs mt-6">NAGPUR DAILY TIFFIN SERVICE</motion.p>
-    <motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:2.25,duration:.7}} className="font-display text-4xl sm:text-6xl font-semibold leading-[1.05] mt-3">{c.heroTitle}</motion.h1>
-    <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.4}} className="text-white/85 mt-4 text-base sm:text-lg">{c.heroSub}</motion.p>
-    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.55}} className="flex flex-wrap justify-center sm:justify-start gap-3 mt-7">
-     <Btn onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>Explore Plans (₹2,600+)</Btn>
-     <Btn variant="ghost" onClick={()=>document.getElementById('menu').scrollIntoView({behavior:'smooth'})}>View Weekly Menu</Btn>
+    <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:2.65}} className="relative mt-10 pt-6 border-t border-white/10">
+     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/85">
+      {['Cooked fresh daily','Veg & non-veg, prepared separately','Sealed, hygienic packing'].map(t=><li key={t} className="flex items-center gap-2"><span className="text-mustard font-bold">✓</span>{t}</li>)}
+     </ul>
+     <p className="text-white/50 text-xs mt-4">Lunch + dinner · Monthly plans from ₹2,600 · Trial meal available</p>
     </motion.div>
-    <p className="text-white/60 text-xs mt-6">Homemade in Nagpur · Lunch & Dinner · AI placeholder visual</p>
+   </div>
+   <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-full overflow-hidden">
+    <motion.img style={{y:yImg}} src={heroThali} alt="Steaming homemade thali (AI placeholder visual)" className="absolute inset-0 w-full h-[112%] object-cover"/>
+    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/20 lg:to-transparent"/>
+    <span className="absolute bottom-3 right-3 text-white/70 text-[11px]">AI placeholder visual</span>
    </div>
   </section>
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## v4.6.0 — 29 Dec 2026
+- Hero redesigned clean premium: removed metallic logo/Priti glass pill from hero (MetallicPaint now only in loader), split layout with solid navy content side, eyebrow, 'Ghar jaisa khana, har din.' headline, CTAs, trust checklist, thali visual right with gradient blend. Verified desktop 1440px + mobile 390px screenshots.
+
 ## v4.5.0 — 29 Dec 2026
 - Mobile hero fix: removed stray broken favicon markup leaking at top, single-line header with compact Order button, metallic logo + Priti as one centered glass lockup above headline.
 
