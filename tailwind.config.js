@@ -1,1 +1,1 @@
-export default {content:[]};
+export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{colors:{slatebg:'#F1F4F6',navy:'#1B263B','navy-muted':'#415A77',mustard:'#D49A2A'},fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['Outfit','Inter','sans-serif']}}},plugins:[]};
