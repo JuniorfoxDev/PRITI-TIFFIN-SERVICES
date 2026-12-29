@@ -5,3 +5,9 @@ Premium editorial redesign after UI research: Fraunces + Manrope typography, cre
 Full UI redesign, weekly menu/plans/trial/hygiene/FAQ, AI visuals labelled placeholder, SEO meta/OG/schema/sitemap/robots, hidden admin with content editing, privacy-safe analytics, WhatsApp follow-up for enquiries.
 ## v4.0.0 — 2026-12-29
 Slate & Curry UI (Vaibhav's uploaded design) recreated in React + Tailwind: navy #1B263B / mustard #D49A2A / slate #F1F4F6, Outfit + Inter, 2-second premium loader with steam animation, Motion scroll reveals, hero parallax, marquee, HeroUI-style pill buttons with spinner, plan select/compare, locality checker, FAQ accordions, sticky mobile CTA bar. All features kept: menu/plans/trial/Nagpur SEO/admin analytics/enquiries/WhatsApp follow-up.
+
+## v4.1.0
+- Rich AI food visuals throughout: hero thali, weekly menu dishes banner, plan card images, delivery visual, trial CTA background. Labelled AI placeholder.
+
+## v4.2.0
+- MetallicPaint liquid-gold text (Priti, #f2c46b) in loader + hero, mouse tilt, reduced-motion fallback. Visuals bundled for reliable deploy.
