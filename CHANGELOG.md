@@ -1,5 +1,8 @@
 # Changelog
 
+## v4.7.0 — 29 Dec 2026
+- Removed all visible 'AI placeholder' labels from images/sections (footer small print: food images are illustrative). UI consistency pass: uniform section spacing, eyebrow tracking, heading scale, caption chips, header/container padding, plan card image radius.
+
 ## v4.6.0 — 29 Dec 2026
 - Hero redesigned clean premium: removed metallic logo/Priti glass pill from hero (MetallicPaint now only in loader), split layout with solid navy content side, eyebrow, 'Ghar jaisa khana, har din.' headline, CTAs, trust checklist, thali visual right with gradient blend. Verified desktop 1440px + mobile 390px screenshots.
 

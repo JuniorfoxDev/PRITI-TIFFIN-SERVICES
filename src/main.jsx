@@ -52,7 +52,7 @@ function App(){
  return <div className="bg-slatebg text-navy font-sans antialiased selection:bg-mustard selection:text-navy pb-20 md:pb-0">
  <AnimatePresence>{loading&&<Loader/>}</AnimatePresence>
  <header className="sticky top-0 z-50 bg-slatebg/90 backdrop-blur border-b border-navy/10">
-  <div className="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+  <div className="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
    <a href="#top" className="flex items-center gap-2.5 min-w-0"><img src="/logo.svg" alt="Priti Tiffin Services logo" className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl shadow flex-none"/><span className="min-w-0"><b className="font-display block leading-none text-base sm:text-lg whitespace-nowrap">Priti Tiffin</b><small className="text-navy-muted text-[11px] sm:text-xs whitespace-nowrap block mt-0.5">Nagpur Daily Tiffin</small></span></a>
    <nav className="hidden lg:flex gap-5 text-sm font-medium">{links.map(([t,h])=><a key={h} href={h} className="hover:text-mustard transition-colors">{t}</a>)}</nav>
    <div className="flex items-center gap-2 flex-none"><Btn className="!px-3.5 sm:!px-4 !py-2 !text-xs sm:!text-sm whitespace-nowrap" onClick={()=>enquiry('tiffin service details')}>Order<span className="hidden sm:inline">&nbsp;on WhatsApp</span></Btn>
@@ -80,9 +80,9 @@ function App(){
     </motion.div>
    </div>
    <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-full overflow-hidden">
-    <motion.img style={{y:yImg}} src={heroThali} alt="Steaming homemade thali (AI placeholder visual)" className="absolute inset-0 w-full h-[112%] object-cover"/>
+    <motion.img style={{y:yImg}} src={heroThali} alt="Steaming homemade thali" className="absolute inset-0 w-full h-[112%] object-cover"/>
     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/20 lg:to-transparent"/>
-    <span className="absolute bottom-3 right-3 text-white/70 text-[11px]">AI placeholder visual</span>
+    
    </div>
   </section>
 
@@ -93,29 +93,29 @@ function App(){
    <Reveal key={k} delay={i*.08}><motion.div whileHover={{y:-5}} className="bg-white rounded-2xl p-5 border border-navy/10 h-full"><p className="text-mustard text-xs font-bold tracking-wider">{k}</p><h3 className="font-display font-semibold text-lg mt-2">{t}</h3><p className="text-navy-muted text-sm mt-1">{d}</p></motion.div></Reveal>)}
   </section>
 
-  <section id="why-us" className="mt-14 grid lg:grid-cols-12 gap-6 items-center">
-   <Reveal className="lg:col-span-7"><p className="text-mustard font-bold tracking-[.25em] text-xs">WHY CHOOSE PRITI</p>
-   <h2 className="font-display text-3xl sm:text-5xl font-semibold mt-3">Not just a tiffin. A little comfort in your day.</h2>
+  <section id="why-us" className="mt-16 sm:mt-20 grid lg:grid-cols-12 gap-6 items-center">
+   <Reveal className="lg:col-span-7"><p className="text-mustard font-bold tracking-[.28em] text-xs">WHY CHOOSE PRITI</p>
+   <h2 className="font-display text-3xl sm:text-4xl font-semibold mt-3">Not just a tiffin. A little comfort in your day.</h2>
    <p className="text-navy-muted mt-4 max-w-xl">Everyday food. The comfort of home. Busy schedules shouldn't mean compromising on everyday meals — familiar flavours, freshly prepared, made for everyday.</p>
    <div className="grid sm:grid-cols-2 gap-4 mt-7">{[['01','Freshly Prepared','Meals prepared fresh for everyday enjoyment.'],['02','Familiar Flavours','Simple, comforting Indian homemade-style food.'],['03','Everyday Convenience','Lunch and dinner plans that fit your routine.'],['04','Thoughtful Preparation','Separate vegetarian and non-vegetarian preparation.']].map(([n,t,d])=><motion.div key={n} whileHover={{y:-4}} className="bg-white rounded-2xl p-5 border border-navy/10"><span className="text-mustard font-display font-bold">{n}</span><h3 className="font-display font-semibold mt-1">{t}</h3><p className="text-navy-muted text-sm">{d}</p></motion.div>)}</div></Reveal>
-   <Reveal delay={.15} className="lg:col-span-5"><div className="relative rounded-3xl overflow-hidden"><motion.img whileHover={{scale:1.05}} transition={{duration:.6}} src={kitchen} alt="Kitchen packing (AI placeholder visual)" className="w-full h-80 object-cover"/><span className="absolute bottom-3 left-3 bg-white/95 px-3 py-1 rounded-lg text-xs font-medium">AI placeholder visual</span></div></Reveal>
+   <Reveal delay={.15} className="lg:col-span-5"><div className="relative rounded-3xl overflow-hidden"><motion.img whileHover={{scale:1.05}} transition={{duration:.6}} src={kitchen} alt="Kitchen packing" className="w-full h-80 object-cover"/></div></Reveal>
   </section>
 
-  <section className="mt-14"><Reveal><p className="text-mustard font-bold tracking-[.25em] text-xs">HOW IT WORKS</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Homemade goodness, made simple.</h2></Reveal>
+  <section className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">HOW IT WORKS</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Homemade goodness, made simple.</h2></Reveal>
    <div className="grid md:grid-cols-3 gap-4 mt-6">{[['01','Choose Your Plan','Select a vegetarian or non-vegetarian monthly tiffin plan.'],['02','We Prepare Fresh','Meals are prepared with attention to cleanliness and quality.'],['03','Enjoy Your Meal','Get your lunch and dinner delivered, subject to service availability.']].map(([n,t,d],i)=><Reveal key={n} delay={i*.1}><motion.div whileHover={{y:-5}} className="bg-navy text-white rounded-2xl p-6 h-full"><span className="text-mustard font-display font-bold text-xl">{n}</span><h3 className="font-display font-semibold text-lg mt-2">{t}</h3><p className="text-white/75 text-sm mt-1">{d}</p></motion.div></Reveal>)}</div>
-  <Reveal><div className="relative rounded-3xl overflow-hidden mt-4"><motion.img whileHover={{scale:1.03}} transition={{duration:.7}} src={delivery} alt="Tiffin delivery in Nagpur (AI placeholder visual)" className="w-full h-56 sm:h-72 object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent"/><span className="absolute bottom-4 left-4 text-white font-display font-semibold text-lg">Delivered across Nagpur · <span className="text-white/70 text-xs font-sans">AI placeholder visual</span></span></div></Reveal>
+  <Reveal><div className="relative rounded-3xl overflow-hidden mt-4"><motion.img whileHover={{scale:1.03}} transition={{duration:.7}} src={delivery} alt="Tiffin delivery in Nagpur" className="w-full h-56 sm:h-72 object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent"/><span className="absolute bottom-4 left-4 text-white font-display font-semibold text-lg">Delivered across Nagpur</span></div></Reveal>
   </section>
 
-  <section id="menu" className="mt-14"><Reveal><p className="text-mustard font-bold tracking-[.25em] text-xs">SAMPLE ROTATION</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">7-Day Weekly Menu</h2><p className="text-navy-muted mt-2">Sample weekly rotation. Menu and availability may change. Confirm today's menu on WhatsApp.</p>
-   <div className="relative rounded-3xl overflow-hidden mt-6"><motion.img whileHover={{scale:1.03}} transition={{duration:.7}} src={menuDishes} alt="Weekly Indian dishes (AI placeholder visual)" className="w-full h-64 sm:h-80 object-cover"/><span className="absolute bottom-3 left-3 bg-white/95 px-3 py-1 rounded-lg text-xs font-medium">This week's flavours · AI placeholder visual</span></div></Reveal>
+  <section id="menu" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">SAMPLE ROTATION</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">7-Day Weekly Menu</h2><p className="text-navy-muted mt-2">Sample weekly rotation. Menu and availability may change. Confirm today's menu on WhatsApp.</p>
+   <div className="relative rounded-3xl overflow-hidden mt-6"><motion.img whileHover={{scale:1.03}} transition={{duration:.7}} src={menuDishes} alt="Weekly Indian dishes" className="w-full h-64 sm:h-80 object-cover"/><span className="absolute bottom-3 left-3 bg-white/95 text-navy px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm">This week's flavours</span></div></Reveal>
    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">{c.menu.map(([d,m],i)=><Reveal key={d} delay={i*.05}><motion.div whileHover={{y:-4}} className={`rounded-2xl p-5 border h-full ${d===today?'bg-navy text-white border-2 border-mustard':'bg-white border-navy/10'}`}><div className="flex justify-between items-center"><b className="font-display">{d}</b>{d===today&&<span className="bg-mustard text-navy text-xs font-bold px-2.5 py-1 rounded-md uppercase">Today</span>}</div><p className={`text-sm mt-2 ${d===today?'text-white/85':'text-navy-muted'}`}>{m}</p></motion.div></Reveal>)}
    <Reveal delay={.35}><div className="bg-mustard rounded-2xl p-5 h-full flex flex-col justify-between"><b className="font-display text-lg">Confirm Today's Availability</b><Btn variant="navy" className="mt-4 self-start" onClick={()=>enquiry("today's menu")}>Ask on WhatsApp</Btn></div></Reveal></div>
   </section>
 
-  <section id="plans" className="mt-14"><Reveal><p className="text-mustard font-bold tracking-[.25em] text-xs">MONTHLY SUBSCRIPTIONS</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Simple Monthly Plans</h2>
+  <section id="plans" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">MONTHLY SUBSCRIPTIONS</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Simple Monthly Plans</h2>
    <p className="text-navy-muted mt-2">Selected Plan: <b className="text-navy">{c.plans[sel].name} (₹{c.plans[sel].price.toLocaleString('en-IN')} / month)</b></p></Reveal>
    <div className="grid md:grid-cols-3 gap-4 mt-6">{c.plans.map((p,i)=><Reveal key={p.name} delay={i*.1}><motion.div whileHover={{y:-6}} className={`rounded-3xl p-6 border h-full flex flex-col ${i===1?'bg-navy text-white border-2 border-mustard shadow-lg':'bg-white border-navy/10'}`}>
-    <div className="relative rounded-2xl overflow-hidden mb-4 -mx-2 -mt-2"><motion.img whileHover={{scale:1.07}} transition={{duration:.6}} src={[hero,plansTiffin,nonveg][i]} alt={`${p.name} (AI placeholder visual)`} className="w-full h-40 object-cover"/><span className="absolute bottom-2 left-2 bg-white/95 px-2 py-0.5 rounded-md text-[11px] font-medium">AI placeholder</span></div>
+    <div className="relative rounded-2xl overflow-hidden mb-5"><motion.img whileHover={{scale:1.07}} transition={{duration:.6}} src={[hero,plansTiffin,nonveg][i]} alt={`${p.name}`} className="w-full h-40 object-cover"/></div>
     {i===1&&<span className="self-start bg-mustard text-navy text-xs font-bold px-3 py-1 rounded-md uppercase mb-3">Most Popular</span>}
     <h3 className="font-display font-semibold text-xl">{p.name}</h3>
     <p className="mt-3"><span className="font-display text-4xl font-bold">₹{p.price.toLocaleString('en-IN')}</span> <span className={i===1?'text-white/70':'text-navy-muted'}>/ month</span></p>
@@ -126,30 +126,30 @@ function App(){
    <Reveal><div className="bg-white border border-navy/10 rounded-2xl p-5 mt-4 flex flex-wrap items-center justify-between gap-3"><p className="text-sm"><b>Add-ons:</b> Extra Chapati ₹8 · Extra Rice ₹10 · Extra Dal ₹12 · Raita ₹15 · Salad ₹20</p><Btn variant="navy" className="!px-4 !py-2" onClick={()=>enquiry('add-ons')}>Enquire Add-ons</Btn></div></Reveal>
   </section>
 
-  <section id="our-kitchen" className="mt-14"><Reveal><p className="text-mustard font-bold tracking-[.25em] text-xs">HYGIENE & QUALITY</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Prepared with care. Packed with attention.</h2></Reveal>
+  <section id="our-kitchen" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">HYGIENE & QUALITY</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Prepared with care. Packed with attention.</h2></Reveal>
    <div className="grid md:grid-cols-3 gap-4 mt-6">{['Sealed packaging for freshness on every daily commute.','Separate vegetarian and non-vegetarian preparation zones and utensils.','Quality, locally sourced ingredients selected for everyday cooking.'].map((t,i)=><Reveal key={t} delay={i*.08}><div className="bg-white rounded-2xl p-5 border border-navy/10 border-t-4 border-t-mustard h-full text-sm">{t}</div></Reveal>)}</div>
-   <div className="grid sm:grid-cols-3 gap-4 mt-4">{[[menuDishes,'Fresh Ingredients'],[kitchen,'Cooking Preparation'],[nonveg,'Packed Tiffin Boxes']].map(([src,t],i)=><Reveal key={t} delay={i*.08}><div className="relative rounded-2xl overflow-hidden group"><motion.img whileHover={{scale:1.07}} transition={{duration:.6}} src={src} alt={`${t} (AI placeholder visual)`} className="w-full h-52 object-cover"/><span className="absolute bottom-3 left-3 bg-white/95 px-3 py-1 rounded-lg text-xs font-medium">{t} · AI placeholder</span></div></Reveal>)}</div>
+   <div className="grid sm:grid-cols-3 gap-4 mt-4">{[[menuDishes,'Fresh Ingredients'],[kitchen,'Cooking Preparation'],[nonveg,'Packed Tiffin Boxes']].map(([src,t],i)=><Reveal key={t} delay={i*.08}><div className="relative rounded-2xl overflow-hidden group"><motion.img whileHover={{scale:1.07}} transition={{duration:.6}} src={src} alt={`${t}`} className="w-full h-52 object-cover"/><span className="absolute bottom-3 left-3 bg-white/95 text-navy px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm">{t}</span></div></Reveal>)}</div>
   </section>
 
-  <section className="mt-14"><Reveal><p className="text-mustard font-bold tracking-[.25em] text-xs">CUSTOMER FEEDBACK</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Good food deserves good words.</h2><p className="text-navy-muted mt-2">Genuine reviews from our Nagpur customers will be published here once shared.</p></Reveal>
+  <section className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">CUSTOMER FEEDBACK</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Good food deserves good words.</h2><p className="text-navy-muted mt-2">Genuine reviews from our Nagpur customers will be published here once shared.</p></Reveal>
    <div className="grid md:grid-cols-3 gap-4 mt-6">{[1,2,3].map(i=><Reveal key={i} delay={i*.08}><div className="bg-white rounded-2xl p-6 border border-dashed border-navy/25 min-h-[160px]"><p className="text-xs font-bold text-mustard uppercase">Verified Review Slot 0{i}</p><p className="mt-3 italic text-navy-muted">"Customer review will appear here once verified."</p><p className="text-sm mt-3">Customer Name · Nagpur</p></div></Reveal>)}</div>
   </section>
 
-  <section id="delivery-areas" className="relative mt-14 bg-navy text-white rounded-3xl p-7 sm:p-10 overflow-hidden"><img src={delivery} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30"/><div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-transparent"/><div className="relative"><Reveal><p className="text-mustard font-bold tracking-[.25em] text-xs">NAGPUR, MAHARASHTRA</p>
+  <section id="delivery-areas" className="relative mt-16 sm:mt-20 bg-navy text-white rounded-3xl p-7 sm:p-10 overflow-hidden"><img src={delivery} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30"/><div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-transparent"/><div className="relative"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">NAGPUR, MAHARASHTRA</p>
    <h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Bringing homemade comfort closer to you.</h2><p className="text-white/80 mt-2">{c.areas}</p>
    <div className="flex flex-col sm:flex-row gap-3 mt-6 max-w-xl"><input value={locality} onChange={e=>setLocality(e.target.value)} placeholder="Enter your Nagpur locality" className="flex-1 rounded-full px-5 py-3 text-navy border border-white/20"/>
    <Btn onClick={()=>enquiry(`delivery in ${locality||'my locality'}`)}>Check Delivery Availability</Btn></div>
-   <p className="text-white/60 text-xs mt-3">Creates a prefilled WhatsApp enquiry for your locality—routes are confirmed directly by our team. · AI placeholder visual</p></Reveal></div>
+   <p className="text-white/60 text-xs mt-3">Creates a prefilled WhatsApp enquiry for your locality—routes are confirmed directly by our team.</p></Reveal></div>
   </section>
 
-  <section id="faq" className="mt-14"><Reveal><p className="text-mustard font-bold tracking-[.25em] text-xs">FAQ</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Questions? We've got you.</h2></Reveal>
+  <section id="faq" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">FAQ</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Questions? We've got you.</h2></Reveal>
    <div className="mt-6 space-y-3">{[['Do you deliver daily?','Yes, lunch and dinner. Confirm delivery timings for your area on WhatsApp.'],['Is non-veg cooked separately?','Yes, separate preparation and utensils.'],['How can I pause my tiffin?','Message on WhatsApp a day before.'],['Can I try a meal before subscribing?','Yes, a trial meal can be booked. Confirm pricing on WhatsApp.'],['How can I choose a meal plan?','Explore the monthly plans and contact us through WhatsApp.'],['Do you deliver in my area?','Contact us with your locality to confirm availability.']].map(([q,a],i)=><Reveal key={q} delay={i*.04}><details className="bg-white rounded-2xl border border-navy/10 p-5 group"><summary className="font-display font-semibold cursor-pointer list-none flex justify-between">{i+1}. {q}<span className="text-mustard group-open:rotate-180 transition-transform">⌄</span></summary><p className="text-navy-muted text-sm mt-2">{a}</p></details></Reveal>)}</div>
   </section>
 
-  <section id="contact" className="mt-14 mb-14 relative rounded-3xl overflow-hidden bg-navy text-white text-center p-10 sm:p-16">
+  <section id="contact" className="mt-16 sm:mt-20 mb-14 relative rounded-3xl overflow-hidden bg-navy text-white text-center p-10 sm:p-16">
    <img src={heroThali} alt="" className="absolute inset-0 w-full h-full object-cover opacity-45"/><div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent"/>
-   <Reveal className="relative"><p className="text-mustard font-bold tracking-[.25em] text-xs">TRIAL MEALS</p>
-   <h2 className="font-display text-3xl sm:text-5xl font-semibold mt-3">Want to try before subscribing?</h2>
+   <Reveal className="relative"><p className="text-mustard font-bold tracking-[.28em] text-xs">TRIAL MEALS</p>
+   <h2 className="font-display text-3xl sm:text-[2.75rem] leading-tight font-semibold mt-3">Want to try before subscribing?</h2>
    <p className="text-white/85 mt-3 max-w-xl mx-auto">Ask about booking a trial meal via WhatsApp. Confirm single-meal pricing and delivery availability for your Nagpur locality.</p>
    <div className="flex flex-wrap justify-center gap-3 mt-7"><Btn onClick={()=>enquiry('a trial meal')}>Book Your Trial on WhatsApp</Btn>
    <Btn variant="ghost" onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>Explore Monthly Plans</Btn></div></Reveal>
@@ -161,7 +161,7 @@ function App(){
   <div className="text-sm space-y-2"><b className="font-display">Navigation</b>{[['Our Menu','#menu'],['Meal Plans','#plans'],['Our Story','#why-us'],['Contact','#contact']].map(([t,h])=><a key={h} href={h} className="block text-white/70 hover:text-mustard">{t}</a>)}</div>
   <div className="text-sm"><b className="font-display">Nagpur Service Area</b><p className="text-white/70 mt-2">{c.areas}</p>
   <p className="mt-4"><a className="text-white/40 hover:text-mustard cursor-pointer" onClick={()=>nav('/admin')}>Admin</a></p></div>
- </div><p className="max-w-6xl mx-auto text-white/50 text-xs mt-8">Copyright 2026 Priti Tiffin Services. · Lunch + Dinner · Veg & Non-Veg · AI visuals are placeholders; reviews publish once verified.</p></footer>
+ </div><p className="max-w-6xl mx-auto text-white/50 text-xs mt-8">Copyright 2026 Priti Tiffin Services. · Lunch + Dinner · Veg & Non-Veg · Food images are illustrative; reviews publish once verified.</p></footer>
 
  <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur border-t border-navy/10 p-3 flex gap-3">
   <Btn variant="navy" className="flex-1" onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>View Plans</Btn>
