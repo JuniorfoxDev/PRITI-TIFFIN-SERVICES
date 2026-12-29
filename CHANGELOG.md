@@ -1,3 +1,6 @@
+## v5.1.0 — 30 Dec 2026
+- FAQ section redesigned like reference video: framed cream card with mustard/navy frame, 'Good questions, honest answers' heading left with cute mustard plush tiffin mascot (AI-generated), accordion questions right with + icons rotating on open and smooth expand. 7 tiffin FAQs (trial, plans ₹2,600/₹3,200/₹3,500, pause, delivery areas, veg/non-veg separate, timings, payment) using existing facts only. Verified desktop 1440px + mobile 390px screenshots.
+
 ## v5.0.0 — 29 Dec 2026
 - Pricing section redesigned like reference: light cream section, white cards, navy text, 3 columns, Full Veg highlighted with mustard border + Popular pill badge, big price /mo, pill CTA, check/cross feature list. Monthly only — no yearly plan/toggle. Plans unchanged ₹2,600 / ₹3,200 / ₹3,500.
 
