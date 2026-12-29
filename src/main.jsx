@@ -129,18 +129,42 @@ function App(){
    <Reveal delay={.35}><div className="bg-mustard rounded-2xl p-5 h-full flex flex-col justify-between"><b className="font-display text-lg">Confirm Today's Availability</b><Btn variant="navy" className="mt-4 self-start" onClick={()=>enquiry("today's menu")}>Ask on WhatsApp</Btn></div></Reveal></div>
   </section>
 
-  <section id="plans" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">MONTHLY SUBSCRIPTIONS</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Simple Monthly Plans</h2>
-   <p className="text-navy-muted mt-2">Selected Plan: <b className="text-navy">{c.plans[sel].name} (₹{c.plans[sel].price.toLocaleString('en-IN')} / month)</b></p></Reveal>
-   <div className="grid md:grid-cols-3 gap-4 mt-6">{c.plans.map((p,i)=><Reveal key={p.name} delay={i*.1}><motion.div whileHover={{y:-6}} className={`rounded-3xl p-6 border h-full flex flex-col ${i===1?'bg-navy text-white border-2 border-mustard shadow-lg':'bg-white border-navy/10'}`}>
-    <div className="relative rounded-2xl overflow-hidden mb-5"><motion.img whileHover={{scale:1.07}} transition={{duration:.6}} src={[hero,plansTiffin,nonveg][i]} alt={`${p.name}`} className="w-full h-40 object-cover"/></div>
-    {i===1&&<span className="self-start bg-mustard text-navy text-xs font-bold px-3 py-1 rounded-md uppercase mb-3">Most Popular</span>}
-    <h3 className="font-display font-semibold text-xl">{p.name}</h3>
-    <p className="mt-3"><span className="font-display text-4xl font-bold">₹{p.price.toLocaleString('en-IN')}</span> <span className={i===1?'text-white/70':'text-navy-muted'}>/ month</span></p>
-    <ul className={`text-sm mt-4 space-y-2 flex-1 ${i===1?'text-white/85':'text-navy-muted'}`}>{p.items.split('·').map(x=><li key={x}>✓ {x.trim()}</li>)}</ul>
-    <div className="flex gap-2 mt-6"><Btn variant={sel===i?'mustard':'ghost'} className="!px-4" onClick={()=>setSel(i)}>{sel===i?'Selected Plan':'Compare / Select'}</Btn>
-    <Btn variant={i===1?'mustard':'navy'} className="!px-4" onClick={()=>enquiry(p.name)}>Order on WhatsApp</Btn></div>
-   </motion.div></Reveal>)}</div>
-   <Reveal><div className="bg-white border border-navy/10 rounded-2xl p-5 mt-4 flex flex-wrap items-center justify-between gap-3"><p className="text-sm"><b>Add-ons:</b> Extra Chapati ₹8 · Extra Rice ₹10 · Extra Dal ₹12 · Raita ₹15 · Salad ₹20</p><Btn variant="navy" className="!px-4 !py-2" onClick={()=>enquiry('add-ons')}>Enquire Add-ons</Btn></div></Reveal>
+  <section id="plans" className="mt-16 sm:mt-20 bg-[#FBF7EE] text-navy rounded-[2rem] border border-navy/10 px-5 py-12 sm:px-10 sm:py-16 overflow-hidden relative">
+   <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[320px] bg-mustard/20 blur-[110px] rounded-full pointer-events-none"/>
+   <Reveal className="relative text-center max-w-2xl mx-auto"><p className="text-mustard font-bold tracking-[.28em] text-xs">MONTHLY SUBSCRIPTIONS</p>
+   <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight mt-3">Simple Monthly Plans</h2>
+   <p className="text-navy-muted mt-3">Lunch + dinner, ghar jaisa khana — one simple monthly price. No yearly plan, no hidden charges.</p></Reveal>
+   <div className="relative grid md:grid-cols-3 gap-5 md:gap-4 lg:gap-5 mt-12 max-w-5xl mx-auto items-stretch">
+   {c.plans.map((p,i)=>{
+    const feats=[
+     ['Lunch + Dinner daily',true],
+     [`${i===0?'4':'5'} Chapati per meal`,true],
+     ['Rice, Dal & Vegetable',true],
+     ['Weekly menu rotation',true],
+     ['Sealed, hygienic packing',true],
+     ['Pause on WhatsApp (a day before)',true],
+     ['Non-Veg Curry',i===2],
+    ];
+    const sub=['For lighter everyday meals.','For complete daily lunch & dinner.','For non-veg lovers, ghar jaisa taste.'][i];
+    return <Reveal key={p.name} delay={i*.1} className="h-full"><motion.div whileHover={{y:-6}} transition={{type:'spring',stiffness:260,damping:22}}
+     className={`relative rounded-[1.4rem] p-7 h-full flex flex-col bg-white ${i===1?'border-2 border-mustard shadow-[0_24px_50px_rgba(212,154,42,.22)]':'border border-navy/10 shadow-sm'} ${sel===i&&i!==1?'ring-1 ring-mustard/70':''}`}>
+     {i===1&&<span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-mustard text-navy text-[13px] font-bold px-4 py-1 rounded-full shadow">Popular</span>}
+     <h3 className="font-display font-semibold text-xl tracking-tight">{p.name.replace(' Tiffin','')}</h3>
+     <p className="text-navy-muted text-[15px] mt-1.5 min-h-[44px]">{sub}</p>
+     <p className="mt-5 flex items-baseline gap-1.5"><span className="font-display text-5xl font-bold tracking-tight">₹{p.price.toLocaleString('en-IN')}</span><span className="text-navy-muted font-medium">/mo</span></p>
+     <p className="text-navy-muted text-sm mt-1.5">Billed monthly</p>
+     <button onClick={()=>{setSel(i);enquiry(p.name)}} className={`mt-6 w-full rounded-full py-3.5 px-5 text-[15px] font-semibold transition active:scale-[.98] ${i===1?'bg-mustard text-navy hover:bg-navy hover:text-white':'bg-white text-navy border border-navy/15 hover:border-mustard'}`}>{sel===i?'Selected — Order on WhatsApp':`Choose ${p.name.replace(' Tiffin','')}`}</button>
+     <ul className="mt-7 space-y-3.5 text-[15px] flex-1">
+      {feats.map(([f,ok])=><li key={f} className={`flex items-start gap-3 ${ok?'text-navy/85':'text-navy/35'}`}>
+       <span className={`mt-0.5 flex-none ${ok?'text-mustard':'text-navy/30'}`}>{ok?'✓':'✕'}</span><span>{f}</span></li>)}
+     </ul>
+    </motion.div></Reveal>})}
+   </div>
+   <Reveal className="relative"><div className="max-w-5xl mx-auto mt-6 bg-white border border-navy/10 rounded-2xl px-6 py-5 flex flex-wrap items-center justify-between gap-3">
+    <p className="text-sm text-navy-muted"><b className="text-navy">Add-ons:</b> Extra Chapati ₹8 · Extra Rice ₹10 · Extra Dal ₹12 · Raita ₹15 · Salad ₹20</p>
+    <button onClick={()=>enquiry('add-ons')} className="rounded-full border border-navy/15 px-5 py-2.5 text-sm font-semibold hover:border-mustard transition">Enquire Add-ons</button>
+   </div>
+   <p className="text-center text-navy-muted text-xs mt-5">Trial meal available before subscribing · Confirm delivery for your Nagpur locality on WhatsApp</p></Reveal>
   </section>
 
   <section id="our-kitchen" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">HYGIENE & QUALITY</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Prepared with care. Packed with attention.</h2></Reveal>

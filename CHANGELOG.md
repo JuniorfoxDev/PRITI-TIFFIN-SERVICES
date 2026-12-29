@@ -1,3 +1,6 @@
+## v5.0.0 — 29 Dec 2026
+- Pricing section redesigned like reference: light cream section, white cards, navy text, 3 columns, Full Veg highlighted with mustard border + Popular pill badge, big price /mo, pill CTA, check/cross feature list. Monthly only — no yearly plan/toggle. Plans unchanged ₹2,600 / ₹3,200 / ₹3,500.
+
 # Changelog
 
 ## v4.9.0 — 29 Dec 2026
