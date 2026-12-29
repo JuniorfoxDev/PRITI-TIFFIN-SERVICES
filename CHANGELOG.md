@@ -1,3 +1,7 @@
+## v5.2.0 — 30 Dec 2026
+- Footer recreated like reference: logo + tagline + WhatsApp trial enquiry input left, Plans/Company/Help link columns, bottom bar with copyright, live serving status dot and social/back-to-top icons, giant 'Priti' watermark clipped at bottom. Navy footer, mustard accents, real links only, no fake newsletter/legal pages.
+- Animations enhanced site-wide with Motion (animate-ui CLI `animate all` requires a shadcn/ui project with installed primitives — this project has none, CLI audit ran instead): scroll progress bar, nav underline slide, footer column stagger reveals, link slide hover, social icon lift, pulsing status dot, watermark rise-in, MotionConfig reduced-motion support.
+
 ## v5.1.0 — 30 Dec 2026
 - FAQ section redesigned like reference video: framed cream card with mustard/navy frame, 'Good questions, honest answers' heading left with cute mustard plush tiffin mascot (AI-generated), accordion questions right with + icons rotating on open and smooth expand. 7 tiffin FAQs (trial, plans ₹2,600/₹3,200/₹3,500, pause, delivery areas, veg/non-veg separate, timings, payment) using existing facts only. Verified desktop 1440px + mobile 390px screenshots.
 

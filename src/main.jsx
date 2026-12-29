@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {motion,AnimatePresence,useScroll,useTransform} from 'motion/react';
+import {motion,AnimatePresence,useScroll,useTransform,useSpring,MotionConfig} from 'motion/react';
 import './style.css';
 import {heroThali,menuDishes,delivery,plansTiffin,hero,kitchen,nonveg,faqMascot} from './visuals.js';
 import MetallicPaint from './MetallicPaint.jsx';
@@ -84,6 +84,57 @@ function FaqSection({enquiry}){
    </div>
   </div></Reveal></section>}
 
+function ScrollProgress(){const{scrollYProgress}=useScroll();const scaleX=useSpring(scrollYProgress,{stiffness:120,damping:26,mass:.4});
+ return <motion.div style={{scaleX}} className="fixed top-0 left-0 right-0 h-[3px] bg-mustard origin-left z-[90]"/>}
+function Footer({areas,nav,onEnquiry}){
+ const[phone,setPhone]=useState('');const[sent,setSent]=useState(false);
+ const cols=[
+  ['Plans',[['Half Veg — ₹2,600/mo','#plans'],['Full Veg — ₹3,200/mo','#plans'],['Full Non-Veg — ₹3,500/mo','#plans'],['Trial Meal','#contact'],['Weekly Menu','#menu']]],
+  ['Company',[['Why Priti','#why-us'],['Our Kitchen','#our-kitchen'],['Google Reviews','#reviews'],['Delivery Areas','#delivery-areas'],['FAQ','#faq']]],
+  ['Help',[['Check Delivery','#delivery-areas'],['Pause My Tiffin','#faq'],['Book a Trial','#contact'],['Contact','#contact']]],
+ ];
+ const submit=e=>{e.preventDefault();if(phone.replace(/\D/g,'').length<10)return;onEnquiry(phone);setSent(true)};
+ return <footer className="relative bg-[#111A2C] text-white overflow-hidden pb-20 md:pb-0">
+  <div aria-hidden className="pointer-events-none absolute -top-40 right-0 w-[480px] h-[320px] bg-mustard/10 blur-[120px] rounded-full"/>
+  <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-16">
+   <div className="grid lg:grid-cols-[1.35fr_2fr] gap-12 lg:gap-16">
+    <Reveal>
+     <a href="#top" className="inline-flex items-center gap-3 group">
+      <motion.img whileHover={{rotate:-6,scale:1.06}} transition={{type:'spring',stiffness:300,damping:16}} src="/logo.svg" alt="Priti Tiffin Services logo" className="w-11 h-11 rounded-2xl shadow-lg"/>
+      <span className="font-display font-semibold text-xl tracking-tight">Priti Tiffin</span></a>
+     <p className="text-white/60 leading-relaxed mt-6 max-w-sm">Ghar jaisa khana, har din. Fresh lunch + dinner tiffin across Nagpur — veg &amp; non-veg, prepared separately, sealed with care.</p>
+     <p className="text-white/85 font-medium mt-6 text-sm">Get trial meal details on WhatsApp. No spam.</p>
+     <form onSubmit={submit} className="flex gap-2.5 mt-3 max-w-md">
+      <input value={phone} onChange={e=>{setPhone(e.target.value);setSent(false)}} inputMode="tel" placeholder="Your WhatsApp number" aria-label="Your WhatsApp number"
+       className="flex-1 min-w-0 bg-white/[.06] border border-white/15 rounded-xl px-4 py-3 text-[15px] placeholder:text-white/35 text-white"/>
+      <motion.button whileHover={{scale:1.05}} whileTap={{scale:.94}} aria-label="Send enquiry" className="flex-none w-12 rounded-xl bg-mustard text-navy font-bold text-lg shadow-[0_10px_24px_rgba(212,154,42,.3)]">→</motion.button>
+     </form>
+     <AnimatePresence>{sent&&<motion.p initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0}} className="text-emerald-300 text-sm mt-3">✓ Enquiry saved — we will WhatsApp you the trial details.</motion.p>}</AnimatePresence>
+     <p className="text-white/40 text-xs mt-3">{areas}</p>
+    </Reveal>
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-9">
+     {cols.map(([title,items],ci)=><Reveal key={title} delay={ci*.09}>
+      <h3 className="font-display font-semibold text-[15px]">{title}</h3>
+      <ul className="mt-4 space-y-3">{items.map(([t,h])=><li key={t}><a href={h} className="footer-link text-white/55 hover:text-white text-[15px]">{t}</a></li>)}</ul>
+     </Reveal>)}
+    </div>
+   </div>
+   <div className="border-t border-white/10 mt-14 py-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/50">
+    <span>© 2026 Priti Tiffin Services</span>
+    <span className="inline-flex items-center gap-2"><motion.span animate={{scale:[1,1.45,1],opacity:[1,.55,1]}} transition={{duration:1.8,repeat:Infinity}} className="w-2 h-2 rounded-full bg-emerald-400"/>Now serving Nagpur · Lunch + Dinner</span>
+    <span className="text-white/35 text-xs">Food images are illustrative · Reviews as posted on Google</span>
+    <span className="ml-auto flex items-center gap-2">
+     <a href="https://www.google.com/search?q=Priti%27s+Kitchenette+Ram+Nagar+Nagpur" target="_blank" rel="noreferrer" aria-label="Google reviews" className="footer-social">G</a>
+     <a href="#contact" aria-label="WhatsApp enquiry" className="footer-social">✆</a>
+     <a href="#top" aria-label="Back to top" className="footer-social">↑</a>
+     <a onClick={()=>nav('/admin')} className="text-white/35 hover:text-mustard cursor-pointer text-xs ml-2">Admin</a>
+    </span>
+   </div>
+  </div>
+  <motion.div aria-hidden initial={{y:70,opacity:0}} whileInView={{y:26,opacity:1}} viewport={{once:true,margin:'-40px'}} transition={{duration:.9,ease:[.22,1,.36,1]}}
+   className="relative select-none pointer-events-none text-center font-display font-bold leading-[.78] tracking-tight text-[26vw] lg:text-[19rem] bg-gradient-to-b from-white/[.13] to-white/[.015] bg-clip-text text-transparent -mb-[.18em]">Priti</motion.div>
+ </footer>}
+
 function App(){
  const[path,setPath]=useState(location.pathname);
  const[c,setC]=useState(()=>{const s={...DEF,...load('pt_content',{})};if(s.heroTitle==='Your daily lunch & dinner, sorted.')s.heroTitle=DEF.heroTitle;return s});
@@ -95,16 +146,18 @@ function App(){
  const nav=p=>{history.pushState({},'',p);setPath(p);window.scrollTo(0,0);track('view',p)};
  const wa=msg=>c.whatsapp?`https://wa.me/${c.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`:null;
  const enquiry=plan=>{const name=prompt('Your name');if(!name)return;const phone=prompt('Your WhatsApp number');const e=load('pt_enquiries',[]);e.push({name,phone,plan,time:new Date().toISOString()});save('pt_enquiries',e);track('enquiry',plan);const link=wa(`Hello Priti Tiffin Services, I am ${name}. I want ${plan}. Please share details.`);if(link)window.open(link,'_blank');else alert('Enquiry saved. WhatsApp number will be added by admin soon.')};
+ const footerEnquiry=phone=>{const e=load('pt_enquiries',[]);e.push({name:'Footer enquiry',phone,plan:'a trial meal',time:new Date().toISOString()});save('pt_enquiries',e);track('enquiry','footer trial');const link=wa(`Hello Priti Tiffin Services, I want a trial meal. My number is ${phone}. Please share details.`);if(link)window.open(link,'_blank')};
  const heroRef=useRef(null);const{scrollYProgress}=useScroll({target:heroRef,offset:['start start','end start']});const yImg=useTransform(scrollYProgress,[0,1],[0,60]);
  if(path==='/admin')return <><AnimatePresence>{loading&&<Loader/>}</AnimatePresence><Admin c={c} setC={setC} nav={nav}/></>;
  const links=[['Home','#top'],['Why Us','#why-us'],['Weekly Menu','#menu'],['Meal Plans','#plans'],['Our Kitchen','#our-kitchen'],['Delivery Areas','#delivery-areas'],['FAQ','#faq'],['Contact','#contact']];
  const today=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
- return <div className="bg-slatebg text-navy font-sans antialiased selection:bg-mustard selection:text-navy pb-20 md:pb-0">
+ return <MotionConfig reducedMotion="user"><div className="bg-slatebg text-navy font-sans antialiased selection:bg-mustard selection:text-navy pb-20 md:pb-0">
  <AnimatePresence>{loading&&<Loader/>}</AnimatePresence>
+ <ScrollProgress/>
  <header className="sticky top-0 z-50 bg-slatebg/90 backdrop-blur border-b border-navy/10">
   <div className="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
    <a href="#top" className="flex items-center gap-2.5 min-w-0"><img src="/logo.svg" alt="Priti Tiffin Services logo" className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl shadow flex-none"/><span className="min-w-0"><b className="font-display block leading-none text-base sm:text-lg whitespace-nowrap">Priti Tiffin</b><small className="text-navy-muted text-[11px] sm:text-xs whitespace-nowrap block mt-0.5">Nagpur Daily Tiffin</small></span></a>
-   <nav className="hidden lg:flex gap-5 text-sm font-medium">{links.map(([t,h])=><a key={h} href={h} className="hover:text-mustard transition-colors">{t}</a>)}</nav>
+   <nav className="hidden lg:flex gap-5 text-sm font-medium">{links.map(([t,h])=><a key={h} href={h} className="nav-link hover:text-navy transition-colors">{t}</a>)}</nav>
    <div className="flex items-center gap-2 flex-none"><Btn className="!px-3.5 sm:!px-4 !py-2 !text-xs sm:!text-sm whitespace-nowrap" onClick={()=>enquiry('tiffin service details')}>Order<span className="hidden sm:inline">&nbsp;on WhatsApp</span></Btn>
    <button aria-label="Menu" onClick={()=>setMenuOpen(!menuOpen)} className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-navy/15 font-bold flex-none">☰</button></div>
   </div>
@@ -229,18 +282,13 @@ function App(){
   </section>
  </main>
 
- <footer className="bg-navy text-white border-t border-white/10 py-12 px-5 sm:px-8"><div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-  <div><div className="flex items-center gap-3"><img src="/logo.svg" alt="Priti Tiffin Services logo" className="w-12 h-12 rounded-2xl"/><b className="font-display text-xl">Priti Tiffin Services</b></div><p className="text-white/70 text-sm mt-2">Everyday food. The comfort of home. Freshly prepared vegetarian and non-vegetarian homemade tiffin meals in Nagpur, Maharashtra.</p></div>
-  <div className="text-sm space-y-2"><b className="font-display">Navigation</b>{[['Our Menu','#menu'],['Meal Plans','#plans'],['Our Story','#why-us'],['Contact','#contact']].map(([t,h])=><a key={h} href={h} className="block text-white/70 hover:text-mustard">{t}</a>)}</div>
-  <div className="text-sm"><b className="font-display">Nagpur Service Area</b><p className="text-white/70 mt-2">{c.areas}</p>
-  <p className="mt-4"><a className="text-white/40 hover:text-mustard cursor-pointer" onClick={()=>nav('/admin')}>Admin</a></p></div>
- </div><p className="max-w-6xl mx-auto text-white/50 text-xs mt-8">Copyright 2026 Priti Tiffin Services. · Lunch + Dinner · Veg & Non-Veg · Food images are illustrative; customer reviews shown as posted on Google.</p></footer>
+ <Footer areas={c.areas} nav={nav} onEnquiry={footerEnquiry}/>
 
  <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur border-t border-navy/10 p-3 flex gap-3">
   <Btn variant="navy" className="flex-1" onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>View Plans</Btn>
   <Btn className="flex-1" onClick={()=>enquiry('tiffin service details')}>WhatsApp Order</Btn>
  </div>
- </div>}
+ </div></MotionConfig>}
 
 function Admin({c,setC,nav}){
  const[ok,setOk]=useState(sessionStorage.getItem('pt_admin')==='1');const[u,setU]=useState('');const[p,setP]=useState('');const has=!!localStorage.getItem('pt_admin_hash');
