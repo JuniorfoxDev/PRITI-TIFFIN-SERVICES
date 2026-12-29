@@ -8,3 +8,6 @@ Slate & Curry UI (Vaibhav's uploaded design) recreated in React + Tailwind: navy
 
 ## v4.1.0
 - Rich AI food visuals throughout: hero thali, weekly menu dishes banner, plan card images, delivery visual, trial CTA background. Labelled AI placeholder.
+
+## v4.2.0
+- MetallicPaint liquid-gold text (Priti, #f2c46b) in loader + hero, mouse tilt, reduced-motion fallback. Visuals bundled for reliable deploy.
