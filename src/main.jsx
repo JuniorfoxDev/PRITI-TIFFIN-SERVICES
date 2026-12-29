@@ -7,7 +7,7 @@ import MetallicPaint from './MetallicPaint.jsx';
 
 const DEF={whatsapp:'',areas:'Nagpur and nearby areas — confirm your locality on WhatsApp',heroTitle:'Ghar jaisa khana, har din.',heroSub:'Fresh, hygienic home-style tiffin delivered across Nagpur — lunch and dinner, a weekly menu that never gets boring, and simple monthly plans.',
 plans:[{name:'Half Veg Tiffin',price:2600,items:'Lunch + Dinner · 4 Chapati · Rice, Dal & Vegetable'},{name:'Full Veg Tiffin',price:3200,items:'Lunch + Dinner · 5 Chapati · Rice, Dal & Vegetable'},{name:'Full Non-Veg Tiffin',price:3500,items:'Lunch + Dinner · 5 Chapati · Rice, Dal & Non-Veg Curry'}],
-reviews:Array.from({length:9},(_,i)=>({name:'Customer name',area:'Nagpur',text:'Real Google review will appear here once added from the Admin panel.'})),menu:[['Monday','Aloo Gobi · Dal Tadka · Rice · Chapati'],['Tuesday','Bhindi Masala · Moong Dal · Rice · Chapati'],['Wednesday','Mix Veg · Dal Fry · Jeera Rice · Chapati'],['Thursday','Baingan Bharta · Masoor Dal · Rice · Chapati'],['Friday','Paneer / Non-Veg Curry · Dal · Rice · Chapati'],['Saturday','Chole · Dal · Rice · Chapati'],['Sunday','Special Thali — confirm on WhatsApp']]};
+reviews:[{"name": "chintan", "area": "Ram Nagar, Nagpur", "stars": 5, "text": "Very homely taste as per customised taste of my choice....I really appreciate the care & warmth along with quality food...the portion size is too good..."}, {"name": "Prajwal Patil", "area": "Ram Nagar, Nagpur", "stars": 5, "text": "Very nice taste and best quality i have been eating here since last 20 years and still the same taste and quality...I will suggest everyone to come and eat here...you will love it.."}, {"name": "Ved Wandile", "area": "Ram Nagar, Nagpur", "stars": 4, "text": "Nice and tasty food is delivered and the thing I liked was that they sent hot food which is tasty and fresh"}, {"name": "dipesh adlak", "area": "Ram Nagar, Nagpur", "stars": 5, "text": "This is amazing tiffen center and delicious food.....so order now and give amazing tiffen box"}, {"name": "Shubhangi patil", "area": "Ram Nagar, Nagpur", "stars": 5, "text": "Tasty, delicious, hygiene, fabulous, amazing"}, {"name": "trupti patil", "area": "Ram Nagar, Nagpur", "stars": 5, "text": "Provide Awsome Food"}],menu:[['Monday','Aloo Gobi · Dal Tadka · Rice · Chapati'],['Tuesday','Bhindi Masala · Moong Dal · Rice · Chapati'],['Wednesday','Mix Veg · Dal Fry · Jeera Rice · Chapati'],['Thursday','Baingan Bharta · Masoor Dal · Rice · Chapati'],['Friday','Paneer / Non-Veg Curry · Dal · Rice · Chapati'],['Saturday','Chole · Dal · Rice · Chapati'],['Sunday','Special Thali — confirm on WhatsApp']]};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const track=(type,label)=>{const a=load('pt_analytics',[]);a.push({type,label,time:new Date().toISOString(),device:/Mobi/.test(navigator.userAgent)?'mobile':'desktop',ref:document.referrer||'direct',path:location.pathname});save('pt_analytics',a.slice(-500))};
@@ -36,7 +36,7 @@ function Loader(){return <motion.div exit={{opacity:0,y:-40}} transition={{durat
 
 function ReviewCard({r}){const initials=(r.name||'C').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
  return <figure className="bg-white rounded-3xl border border-navy/10 p-6 shadow-sm">
-  <div className="text-mustard tracking-[.2em]" aria-label="Review slot">★★★★★</div>
+  <div className="text-mustard tracking-[.2em]" aria-label={`${r.stars||5} star Google review`}>{"★".repeat(r.stars||5)}<span className="text-navy/20">{"★".repeat(5-(r.stars||5))}</span></div>
   <blockquote className="text-navy/85 text-[15px] leading-relaxed mt-3">“{r.text}”</blockquote>
   <figcaption className="flex items-center gap-3 mt-5">
    <span className="w-10 h-10 rounded-full bg-navy text-mustard font-display font-bold flex items-center justify-center flex-none">{initials}</span>
@@ -148,8 +148,9 @@ function App(){
    <div className="grid sm:grid-cols-3 gap-4 mt-4">{[[menuDishes,'Fresh Ingredients'],[kitchen,'Cooking Preparation'],[nonveg,'Packed Tiffin Boxes']].map(([src,t],i)=><Reveal key={t} delay={i*.08}><div className="relative rounded-2xl overflow-hidden group"><motion.img whileHover={{scale:1.07}} transition={{duration:.6}} src={src} alt={`${t}`} className="w-full h-52 object-cover"/><span className="absolute bottom-3 left-3 bg-white/95 text-navy px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm">{t}</span></div></Reveal>)}</div>
   </section>
 
-  <section id="reviews" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">CUSTOMER FEEDBACK</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Good food deserves good words.</h2><p className="text-navy-muted mt-2 max-w-xl">Real Google reviews from our Nagpur customers will appear here. Slots below are ready — add verified reviews anytime from the Admin panel.</p></Reveal>
-   <Testimonials reviews={c.reviews&&c.reviews.length?c.reviews:DEF.reviews}/>
+  <section id="reviews" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">CUSTOMER FEEDBACK</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Good food deserves good words.</h2><p className="text-navy-muted mt-2 max-w-xl">Genuine Google reviews for Priti's Kitchenette, Ram Nagar, Nagpur.</p></Reveal>
+   <Testimonials reviews={c.reviews&&c.reviews.length&&!c.reviews.some(r=>String(r.text).includes('Real Google review will appear'))?c.reviews:DEF.reviews}/>
+   <a href="https://www.google.com/search?q=Priti%27s+Kitchenette+Ram+Nagar+Nagpur" target="_blank" rel="noreferrer" className="inline-flex mt-5 text-sm font-bold text-navy underline decoration-mustard decoration-2 underline-offset-4">Read reviews on Google →</a>
   </section>
 
   <section id="delivery-areas" className="relative mt-16 sm:mt-20 bg-navy text-white rounded-3xl p-7 sm:p-10 overflow-hidden"><img src={delivery} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30"/><div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-transparent"/><div className="relative"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">NAGPUR, MAHARASHTRA</p>
@@ -178,7 +179,7 @@ function App(){
   <div className="text-sm space-y-2"><b className="font-display">Navigation</b>{[['Our Menu','#menu'],['Meal Plans','#plans'],['Our Story','#why-us'],['Contact','#contact']].map(([t,h])=><a key={h} href={h} className="block text-white/70 hover:text-mustard">{t}</a>)}</div>
   <div className="text-sm"><b className="font-display">Nagpur Service Area</b><p className="text-white/70 mt-2">{c.areas}</p>
   <p className="mt-4"><a className="text-white/40 hover:text-mustard cursor-pointer" onClick={()=>nav('/admin')}>Admin</a></p></div>
- </div><p className="max-w-6xl mx-auto text-white/50 text-xs mt-8">Copyright 2026 Priti Tiffin Services. · Lunch + Dinner · Veg & Non-Veg · Food images are illustrative; reviews publish once verified.</p></footer>
+ </div><p className="max-w-6xl mx-auto text-white/50 text-xs mt-8">Copyright 2026 Priti Tiffin Services. · Lunch + Dinner · Veg & Non-Veg · Food images are illustrative; customer reviews shown as posted on Google.</p></footer>
 
  <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur border-t border-navy/10 p-3 flex gap-3">
   <Btn variant="navy" className="flex-1" onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>View Plans</Btn>

@@ -1,5 +1,8 @@
 # Changelog
 
+## v4.9.0 — 29 Dec 2026
+- Genuine Google reviews for Priti's Kitchenette (Ram Nagar, Nagpur) added to testimonials slider: 6 positive reviews with exact text, names and star ratings, labelled Google review, linked to Google search profile. No aggregate rating claim.
+
 ## v4.8.0 — 29 Dec 2026
 - Testimonials-6 style section: vertical infinite-slider columns with mask fade, avatar cards, pause on hover, reduced-motion safe. No verifiable Google reviews found publicly (only a Justdial listing, 3.5/8 ratings, no review text), so cards are clearly-marked slots, editable in Admin (Name | Area | Review text per line). No invented reviews.
 
