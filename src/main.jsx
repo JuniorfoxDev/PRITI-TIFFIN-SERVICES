@@ -16,10 +16,10 @@ const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h<<5)-h+s.charCodeAt(i);ret
 
 const MP_PROPS={color:'#ffffff',density:4.5,softness:0.26,dispersion:0.3,distortion:0.1,edgeBend:0.41,angle:100,scale:0.68,speed:1.85,rotation:0,mouseTilt:0.6,intro:true};
 function useWebGL(){const[ok,setOk]=useState(false);useEffect(()=>{try{const c=document.createElement('canvas');setOk(!!(window.WebGL2RenderingContext&&c.getContext('webgl2')))}catch{setOk(false)}},[]);return ok}
-function MetallicLogo({size=180}){const ok=useWebGL();if(!ok)return <img src="/logo.svg" alt="Priti Tiffin Services logo" style={{width:size,height:size}} className="rounded-3xl shadow-2xl"/>;
- return <div style={{width:size,height:size}} role="img" aria-label="Priti Tiffin Services logo"><MetallicPaint imageSrc="/logo-mark.svg" {...MP_PROPS} /></div>}
-function MetallicText({text='Priti',height=90}){const ok=useWebGL();if(!ok)return <span className="metallic-fallback font-display font-bold block" style={{fontSize:height*0.72,lineHeight:1.05}}>{text}</span>;
- return <div style={{width:'min(420px,80vw)',height}} role="img" aria-label={text}><MetallicPaint text={text} {...MP_PROPS} /></div>}
+function MetallicLogo({size=180}){const ok=useWebGL();if(!ok)return <img src="/logo.svg" alt="Priti Tiffin Services logo" style={{width:size,height:size}} className="rounded-3xl shadow-2xl flex-none"/>;
+ return <div style={{width:size,height:size}} className="flex-none" role="img" aria-label="Priti Tiffin Services logo"><MetallicPaint imageSrc="/logo-mark.svg" {...MP_PROPS} scale={1.05} /></div>}
+function MetallicText({text='Priti',height=90,width}){const ok=useWebGL();if(!ok)return <span className="metallic-fallback font-display font-bold block" style={{fontSize:height*0.72,lineHeight:1.05}}>{text}</span>;
+ return <div style={{width:width||'min(420px,80vw)',height}} className="flex-none" role="img" aria-label={text}><MetallicPaint text={text} {...MP_PROPS} scale={0.92} /></div>}
 
 function Btn({children,onClick,variant='mustard',className=''}){const[busy,setBusy]=useState(false);
  const click=()=>{if(busy)return;setBusy(true);setTimeout(()=>{setBusy(false);onClick&&onClick()},700)};
@@ -52,11 +52,11 @@ function App(){
  return <div className="bg-slatebg text-navy font-sans antialiased selection:bg-mustard selection:text-navy pb-20 md:pb-0">
  <AnimatePresence>{loading&&<Loader/>}</AnimatePresence>
  <header className="sticky top-0 z-50 bg-slatebg/90 backdrop-blur border-b border-navy/10">
-  <div className="max-w-6xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between gap-3">
-   <a href="#top" className="flex items-center gap-3"><img src="/logo.svg" alt="Priti Tiffin Services logo" className="w-11 h-11 rounded-2xl shadow"/><span><b className="font-display block leading-none text-lg">Priti Tiffin</b><small className="text-navy-muted">Nagpur Daily Tiffin</small></span></a>
+  <div className="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+   <a href="#top" className="flex items-center gap-2.5 min-w-0"><img src="/logo.svg" alt="Priti Tiffin Services logo" className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl shadow flex-none"/><span className="min-w-0"><b className="font-display block leading-none text-base sm:text-lg whitespace-nowrap">Priti Tiffin</b><small className="text-navy-muted text-[11px] sm:text-xs whitespace-nowrap block mt-0.5">Nagpur Daily Tiffin</small></span></a>
    <nav className="hidden lg:flex gap-5 text-sm font-medium">{links.map(([t,h])=><a key={h} href={h} className="hover:text-mustard transition-colors">{t}</a>)}</nav>
-   <div className="flex gap-2"><Btn className="!px-4 !py-2" onClick={()=>enquiry('tiffin service details')}>Order on WhatsApp</Btn>
-   <button aria-label="Menu" onClick={()=>setMenuOpen(!menuOpen)} className="lg:hidden w-10 h-10 rounded-full bg-white border border-navy/15 font-bold">☰</button></div>
+   <div className="flex items-center gap-2 flex-none"><Btn className="!px-3.5 sm:!px-4 !py-2 !text-xs sm:!text-sm whitespace-nowrap" onClick={()=>enquiry('tiffin service details')}>Order<span className="hidden sm:inline">&nbsp;on WhatsApp</span></Btn>
+   <button aria-label="Menu" onClick={()=>setMenuOpen(!menuOpen)} className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-navy/15 font-bold flex-none">☰</button></div>
   </div>
   <AnimatePresence>{menuOpen&&<motion.nav initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} className="lg:hidden overflow-hidden bg-white border-t border-navy/10 px-5 py-3 flex flex-col gap-2">{links.map(([t,h])=><a key={h} href={h} onClick={()=>setMenuOpen(false)} className="py-1.5 font-medium">{t}</a>)}</motion.nav>}</AnimatePresence>
  </header>
@@ -65,11 +65,14 @@ function App(){
   <section ref={heroRef} className="relative mt-6 rounded-3xl overflow-hidden bg-navy text-white">
    <motion.img style={{y:yImg}} src={heroThali} alt="Steaming homemade thali (AI placeholder visual)" className="absolute inset-0 w-full h-[115%] object-cover opacity-60"/>
    <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"/>
-   <div className="relative p-7 sm:p-12 lg:p-16 max-w-2xl">
-    <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:2.1}} className="text-mustard font-bold tracking-[.25em] text-xs">NAGPUR DAILY TIFFIN SERVICE</motion.p>
-    <div className="flex items-center gap-4 mt-3"><MetallicLogo size={110}/><MetallicText text="Priti" height={96}/></div><motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:2.25,duration:.7}} className="font-display text-4xl sm:text-6xl font-semibold leading-[1.05] mt-4">{c.heroTitle}</motion.h1>
+   <div className="relative px-5 py-8 sm:p-12 lg:p-16 max-w-2xl text-center sm:text-left">
+    <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:2.1}} className="mx-auto sm:mx-0 w-fit flex items-center gap-1.5 sm:gap-2 bg-navy/60 backdrop-blur-md border border-white/20 rounded-full pl-3 pr-5 py-1.5 shadow-2xl">
+     <MetallicLogo size={58}/><MetallicText text="Priti" height={54} width={132}/>
+    </motion.div>
+    <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:2.18}} className="text-mustard font-bold tracking-[.22em] text-[11px] sm:text-xs mt-6">NAGPUR DAILY TIFFIN SERVICE</motion.p>
+    <motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:2.25,duration:.7}} className="font-display text-4xl sm:text-6xl font-semibold leading-[1.05] mt-3">{c.heroTitle}</motion.h1>
     <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.4}} className="text-white/85 mt-4 text-base sm:text-lg">{c.heroSub}</motion.p>
-    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.55}} className="flex flex-wrap gap-3 mt-7">
+    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.55}} className="flex flex-wrap justify-center sm:justify-start gap-3 mt-7">
      <Btn onClick={()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'})}>Explore Plans (₹2,600+)</Btn>
      <Btn variant="ghost" onClick={()=>document.getElementById('menu').scrollIntoView({behavior:'smooth'})}>View Weekly Menu</Btn>
     </motion.div>
