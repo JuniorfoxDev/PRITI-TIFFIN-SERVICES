@@ -14,3 +14,4 @@ input,textarea{outline:none}input:focus,textarea:focus{border-color:#D49A2A!impo
 .tslider-track{animation:tslide 40s linear infinite;will-change:transform}
 .tslider-track:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.tslider-track{animation:none}}
+.faq-frame{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.35) 0 6px,transparent 7px),radial-gradient(circle at 82% 78%,rgba(255,255,255,.28) 0 5px,transparent 6px),radial-gradient(circle at 68% 14%,rgba(27,38,59,.18) 0 5px,transparent 6px),linear-gradient(135deg,#D49A2A,#E8BC63 45%,#1B263B 130%)}

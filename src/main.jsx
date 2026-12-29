@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {motion,AnimatePresence,useScroll,useTransform} from 'motion/react';
 import './style.css';
-import {heroThali,menuDishes,delivery,plansTiffin,hero,kitchen,nonveg} from './visuals.js';
+import {heroThali,menuDishes,delivery,plansTiffin,hero,kitchen,nonveg,faqMascot} from './visuals.js';
 import MetallicPaint from './MetallicPaint.jsx';
 
 const DEF={whatsapp:'',areas:'Nagpur and nearby areas — confirm your locality on WhatsApp',heroTitle:'Ghar jaisa khana, har din.',heroSub:'Fresh, hygienic home-style tiffin delivered across Nagpur — lunch and dinner, a weekly menu that never gets boring, and simple monthly plans.',
@@ -50,6 +50,39 @@ function Testimonials({reviews}){const cols=[0,1,2].map(i=>reviews.filter((_,j)=
      {[...col,...col].map((r,j)=><ReviewCard key={j} r={r}/>)}
     </div></div>)}
   </div></div>}
+
+const FAQS=[
+ ['Can I try a meal before subscribing?','Yes — a trial meal can be booked before you take a monthly plan. Message us on WhatsApp to confirm trial pricing and delivery for your locality.'],
+ ['What are the monthly plans?','Half Veg ₹2,600/month, Full Veg ₹3,200/month and Full Non-Veg ₹3,500/month. Every plan includes lunch + dinner with rice, dal and chapati.'],
+ ['How do I pause my tiffin?','Just message us on WhatsApp a day before and we will pause your tiffin for that day.'],
+ ['Do you deliver in my area?','We deliver across Nagpur. Share your locality on WhatsApp and we will confirm availability and timings for your area.'],
+ ['Is veg and non-veg prepared separately?','Yes. Veg and non-veg meals are prepared separately, with separate utensils, and packed in sealed, hygienic packing.'],
+ ['What are the delivery timings?','Tiffins are delivered daily for lunch and dinner. Exact timings depend on your locality — confirm yours on WhatsApp when you book.'],
+ ['How do I pay?','Plans are monthly. Message us on WhatsApp to confirm the payment method and start date for your plan.']];
+function FaqSection({enquiry}){
+ const[open,setOpen]=useState(0);
+ return <section id="faq" className="mt-16 sm:mt-20 scroll-mt-24"><Reveal>
+  <div className="faq-frame rounded-[2rem] p-2.5 sm:p-4 shadow-xl">
+   <div className="bg-[#FFFDF8] rounded-[1.6rem] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 grid lg:grid-cols-[.92fr_1.08fr] gap-10 lg:gap-14 items-center">
+    <div>
+     <p className="text-mustard font-bold tracking-[.28em] text-[11px] sm:text-xs flex items-center gap-3"><span className="inline-block w-8 h-px bg-mustard"/>FAQ</p>
+     <h2 className="font-display text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tight mt-4">Good questions,<br/><span className="text-mustard">honest answers</span></h2>
+     <p className="text-navy-muted mt-4 leading-relaxed max-w-sm">Everything about trial meals, plans, pauses and delivery — seedha, bina ghumaye. Still unsure? Ask us on WhatsApp.</p>
+     <motion.img initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.7,ease:[.22,1,.36,1]}} src={faqMascot} alt="Priti Tiffin mascot holding a steaming tiffin box" className="w-full max-w-[380px] mx-auto lg:mx-0 mt-6 rounded-[1.6rem]"/>
+    </div>
+    <div className="flex flex-col gap-3">
+     {FAQS.map(([q,a],i)=>{const is=open===i;return <div key={q} className={`rounded-2xl border transition-colors ${is?'border-mustard/60 bg-[#FBF3E2]':'border-navy/10 bg-white hover:border-mustard/50 hover:bg-[#FBF3E2]/60'}`}>
+      <button aria-expanded={is} onClick={()=>setOpen(is?-1:i)} className="w-full flex items-center gap-4 text-left px-5 py-4 sm:px-6 sm:py-[1.15rem]">
+       <motion.span animate={{rotate:is?45:0}} transition={{duration:.3}} className={`text-2xl leading-none font-light flex-none ${is?'text-mustard':'text-navy'}`}>+</motion.span>
+       <span className="font-display font-semibold text-[15px] sm:text-base">{q}</span></button>
+      <AnimatePresence initial={false}>{is&&<motion.div initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.38,ease:[.22,1,.36,1]}} className="overflow-hidden">
+       <p className="px-5 sm:px-6 pb-5 pl-[3.4rem] sm:pl-[3.65rem] text-navy-muted text-sm leading-relaxed">{a}</p></motion.div>}</AnimatePresence>
+     </div>})}
+     <div className="mt-3 flex flex-wrap items-center gap-3"><Btn onClick={()=>enquiry('a trial meal')}>Book a Trial Meal</Btn>
+     <span className="text-sm text-navy-muted">Plans from ₹2,600/month · Lunch + Dinner</span></div>
+    </div>
+   </div>
+  </div></Reveal></section>}
 
 function App(){
  const[path,setPath]=useState(location.pathname);
@@ -184,9 +217,7 @@ function App(){
    <p className="text-white/60 text-xs mt-3">Creates a prefilled WhatsApp enquiry for your locality—routes are confirmed directly by our team.</p></Reveal></div>
   </section>
 
-  <section id="faq" className="mt-16 sm:mt-20"><Reveal><p className="text-mustard font-bold tracking-[.28em] text-xs">FAQ</p><h2 className="font-display text-3xl sm:text-4xl font-semibold mt-2">Questions? We've got you.</h2></Reveal>
-   <div className="mt-6 space-y-3">{[['Do you deliver daily?','Yes, lunch and dinner. Confirm delivery timings for your area on WhatsApp.'],['Is non-veg cooked separately?','Yes, separate preparation and utensils.'],['How can I pause my tiffin?','Message on WhatsApp a day before.'],['Can I try a meal before subscribing?','Yes, a trial meal can be booked. Confirm pricing on WhatsApp.'],['How can I choose a meal plan?','Explore the monthly plans and contact us through WhatsApp.'],['Do you deliver in my area?','Contact us with your locality to confirm availability.']].map(([q,a],i)=><Reveal key={q} delay={i*.04}><details className="bg-white rounded-2xl border border-navy/10 p-5 group"><summary className="font-display font-semibold cursor-pointer list-none flex justify-between">{i+1}. {q}<span className="text-mustard group-open:rotate-180 transition-transform">⌄</span></summary><p className="text-navy-muted text-sm mt-2">{a}</p></details></Reveal>)}</div>
-  </section>
+  <FaqSection enquiry={enquiry}/>
 
   <section id="contact" className="mt-16 sm:mt-20 mb-14 relative rounded-3xl overflow-hidden bg-navy text-white text-center p-10 sm:p-16">
    <img src={heroThali} alt="" className="absolute inset-0 w-full h-full object-cover opacity-45"/><div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent"/>
